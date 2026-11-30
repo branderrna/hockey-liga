@@ -5,7 +5,7 @@ import type { Match } from "./types.ts";
 // When the fixtures below last CHANGED — not when the sheet was last checked.
 // See the stamp logic in scripts/refresh-fixtures.ts for why the distinction
 // matters.
-export const fixturesUpdatedAt = "2026-11-30T00:26:21.155Z";
+export const fixturesUpdatedAt = "2026-11-30T00:29:51.790Z";
 
 // The live season, from HELPER!B1. Generated rather than hand-kept so the label
 // on the site follows the sheet through a rollover without a code change.
@@ -4723,6 +4723,23 @@ export const matches: Match[] = [
     "postponed": false,
     "note": null,
     "round": "2"
+  },
+  {
+    "id": "m-2026-11-29-1500-ccab-lch-young-boys-singapore-polytechnic",
+    "no": 100,
+    "divisionId": "u21-boys",
+    "date": "2026-11-29",
+    "time": "15:00",
+    "venue": "CCAB",
+    "homeId": "u21-boys--lch-young-boys",
+    "awayId": "u21-boys--singapore-polytechnic",
+    "homeName": "LCH YOUNG BOYS",
+    "awayName": "SINGAPORE POLYTECHNIC",
+    "homeGoals": 7,
+    "awayGoals": 2,
+    "postponed": false,
+    "note": null,
+    "round": "1"
   },
   {
     "id": "m-2026-11-29-1500-delta-crescent-oldham",
