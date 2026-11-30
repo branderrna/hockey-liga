@@ -5,7 +5,7 @@ import type { Match } from "./types.ts";
 // When the fixtures below last CHANGED — not when the sheet was last checked.
 // See the stamp logic in scripts/refresh-fixtures.ts for why the distinction
 // matters.
-export const fixturesUpdatedAt = "2026-11-30T00:09:52.411Z";
+export const fixturesUpdatedAt = "2026-11-30T00:16:27.121Z";
 
 // The live season, from HELPER!B1. Generated rather than hand-kept so the label
 // on the site follows the sheet through a rollover without a code change.
@@ -4582,8 +4582,25 @@ export const matches: Match[] = [
     "awayId": "women--jansenites",
     "homeName": "LION CITY HOCKEY CLUB",
     "awayName": "JANSENITES",
-    "homeGoals": null,
-    "awayGoals": null,
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-11-28-1600-ccab-singapore-polytechnic-republic-polytechnic",
+    "no": 116,
+    "divisionId": "u21-boys",
+    "date": "2026-11-28",
+    "time": "16:00",
+    "venue": "CCAB",
+    "homeId": "u21-boys--singapore-polytechnic",
+    "awayId": "u21-boys--republic-polytechnic",
+    "homeName": "SINGAPORE POLYTECHNIC",
+    "awayName": "REPUBLIC POLYTECHNIC",
+    "homeGoals": 2,
+    "awayGoals": 2,
     "postponed": false,
     "note": null,
     "round": "1"
@@ -4618,9 +4635,94 @@ export const matches: Match[] = [
     "awayName": "SN ALUMNI",
     "homeGoals": null,
     "awayGoals": null,
-    "postponed": false,
-    "note": "Time changed",
+    "postponed": true,
+    "note": "Moved to 29th Nov 18:00",
     "round": "1"
+  },
+  {
+    "id": "m-2026-11-28-1700-ccab-crescent-jansenites",
+    "no": 94,
+    "divisionId": "women",
+    "date": "2026-11-28",
+    "time": "17:00",
+    "venue": "CCAB",
+    "homeId": "women--crescent",
+    "awayId": "women--jansenites",
+    "homeName": "CRESCENT",
+    "awayName": "JANSENITES",
+    "homeGoals": 4,
+    "awayGoals": 0,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-11-28-1800-ccab-republic-polytechnic-crescent-fire-horse",
+    "no": 84,
+    "divisionId": "u21-girls",
+    "date": "2026-11-28",
+    "time": "18:00",
+    "venue": "CCAB",
+    "homeId": "u21-girls--republic-polytechnic",
+    "awayId": "u21-girls--crescent-fire-horse",
+    "homeName": "REPUBLIC POLYTECHNIC",
+    "awayName": "CRESCENT FIRE HORSE",
+    "homeGoals": 5,
+    "awayGoals": 0,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-11-28-1900-ccab-crescent-fire-horse-republic-polytechnic",
+    "no": 117,
+    "divisionId": "u21-girls",
+    "date": "2026-11-28",
+    "time": "19:00",
+    "venue": "CCAB",
+    "homeId": "u21-girls--crescent-fire-horse",
+    "awayId": "u21-girls--republic-polytechnic",
+    "homeName": "CRESCENT FIRE HORSE",
+    "awayName": "REPUBLIC POLYTECHNIC",
+    "homeGoals": 0,
+    "awayGoals": 5,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-11-28-1900-delta-ora-team-h-i",
+    "no": 165,
+    "divisionId": "premier",
+    "date": "2026-11-28",
+    "time": "19:00",
+    "venue": "DELTA",
+    "homeId": "premier--ora",
+    "awayId": "premier--team-h-i",
+    "homeName": "ORA",
+    "awayName": "TEAM H.I.",
+    "homeGoals": 2,
+    "awayGoals": 2,
+    "postponed": false,
+    "note": null,
+    "round": "2"
+  },
+  {
+    "id": "m-2026-11-28-2000-delta-hollandse-thisisri",
+    "no": 166,
+    "divisionId": "premier",
+    "date": "2026-11-28",
+    "time": "20:00",
+    "venue": "DELTA",
+    "homeId": "premier--hollandse",
+    "awayId": "premier--thisisri",
+    "homeName": "HOLLANDSE",
+    "awayName": "THISISRI",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "postponed": false,
+    "note": null,
+    "round": "2"
   },
   {
     "id": "m-2026-11-29-1500-delta-crescent-oldham",
