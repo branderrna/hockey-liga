@@ -5,7 +5,7 @@ import type { Match } from "./types.ts";
 // When the fixtures below last CHANGED — not when the sheet was last checked.
 // See the stamp logic in scripts/refresh-fixtures.ts for why the distinction
 // matters.
-export const fixturesUpdatedAt = "2026-11-30T00:16:27.121Z";
+export const fixturesUpdatedAt = "2026-11-30T00:19:55.157Z";
 
 // The live season, from HELPER!B1. Generated rather than hand-kept so the label
 // on the site follows the sheet through a rollover without a code change.
@@ -4742,6 +4742,23 @@ export const matches: Match[] = [
     "round": "1"
   },
   {
+    "id": "m-2026-11-29-1600-ccab-aha-dc-scc",
+    "no": 38,
+    "divisionId": "u21-girls",
+    "date": "2026-11-29",
+    "time": "16:00",
+    "venue": "CCAB",
+    "homeId": "u21-girls--aha-dc",
+    "awayId": "u21-girls--scc",
+    "homeName": "AHA DC",
+    "awayName": "SCC",
+    "homeGoals": 4,
+    "awayGoals": 3,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
     "id": "m-2026-11-29-1600-delta-theresian-fielders-silversticks-senoritas",
     "no": 216,
     "divisionId": "women",
@@ -4754,6 +4771,23 @@ export const matches: Match[] = [
     "awayName": "SILVERSTICKS SENORITAS",
     "homeGoals": null,
     "awayGoals": null,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-11-29-1700-ccab-republic-polytechnic-uwcsea-dover",
+    "no": 53,
+    "divisionId": "u21-girls",
+    "date": "2026-11-29",
+    "time": "17:00",
+    "venue": "CCAB",
+    "homeId": "u21-girls--republic-polytechnic",
+    "awayId": "u21-girls--uwcsea-dover",
+    "homeName": "REPUBLIC POLYTECHNIC",
+    "awayName": "UWCSEA DOVER",
+    "homeGoals": 5,
+    "awayGoals": 0,
     "postponed": false,
     "note": null,
     "round": "1"
@@ -4774,5 +4808,39 @@ export const matches: Match[] = [
     "postponed": false,
     "note": null,
     "round": "1"
+  },
+  {
+    "id": "m-2026-11-29-1800-ccab-uwcsea-dover-republic-polytechnic",
+    "no": 130,
+    "divisionId": "u21-girls",
+    "date": "2026-11-29",
+    "time": "18:00",
+    "venue": "CCAB",
+    "homeId": "u21-girls--uwcsea-dover",
+    "awayId": "u21-girls--republic-polytechnic",
+    "homeName": "UWCSEA DOVER",
+    "awayName": "REPUBLIC POLYTECHNIC",
+    "homeGoals": 0,
+    "awayGoals": 5,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-11-29-1900-ccab-singapore-khalsa-association-balestier-lions",
+    "no": 162,
+    "divisionId": "premier",
+    "date": "2026-11-29",
+    "time": "19:00",
+    "venue": "CCAB",
+    "homeId": "premier--singapore-khalsa-association",
+    "awayId": "premier--balestier-lions",
+    "homeName": "SINGAPORE KHALSA ASSOCIATION",
+    "awayName": "BALESTIER LIONS",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "postponed": false,
+    "note": null,
+    "round": "2"
   }
 ];
