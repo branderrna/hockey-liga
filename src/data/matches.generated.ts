@@ -5,7 +5,7 @@ import type { Match } from "./types.ts";
 // When the fixtures below last CHANGED — not when the sheet was last checked.
 // See the stamp logic in scripts/refresh-fixtures.ts for why the distinction
 // matters.
-export const fixturesUpdatedAt = "2026-11-30T00:19:55.157Z";
+export const fixturesUpdatedAt = "2026-11-30T00:26:21.155Z";
 
 // The live season, from HELPER!B1. Generated rather than hand-kept so the label
 // on the site follows the sheet through a rollover without a code change.
@@ -4771,7 +4771,7 @@ export const matches: Match[] = [
     "awayName": "SILVERSTICKS SENORITAS",
     "homeGoals": null,
     "awayGoals": null,
-    "postponed": false,
+    "postponed": true,
     "note": null,
     "round": "1"
   },
@@ -4827,6 +4827,23 @@ export const matches: Match[] = [
     "round": "1"
   },
   {
+    "id": "m-2026-11-29-1800-delta-hypernovas-sn-alumni",
+    "no": 214,
+    "divisionId": "women",
+    "date": "2026-11-29",
+    "time": "18:00",
+    "venue": "DELTA",
+    "homeId": "women--hypernovas",
+    "awayId": "women--sn-alumni",
+    "homeName": "HYPERNOVAS",
+    "awayName": "SN ALUMNI",
+    "homeGoals": 0,
+    "awayGoals": 1,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
     "id": "m-2026-11-29-1900-ccab-singapore-khalsa-association-balestier-lions",
     "no": 162,
     "divisionId": "premier",
@@ -4839,6 +4856,40 @@ export const matches: Match[] = [
     "awayName": "BALESTIER LIONS",
     "homeGoals": 2,
     "awayGoals": 0,
+    "postponed": false,
+    "note": null,
+    "round": "2"
+  },
+  {
+    "id": "m-2026-11-29-1900-delta-hollandse-silversticks-senoritas",
+    "no": 146,
+    "divisionId": "women",
+    "date": "2026-11-29",
+    "time": "19:00",
+    "venue": "DELTA",
+    "homeId": "women--hollandse",
+    "awayId": "women--silversticks-senoritas",
+    "homeName": "HOLLANDSE",
+    "awayName": "SILVERSTICKS SENORITAS",
+    "homeGoals": 2,
+    "awayGoals": 2,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-11-29-2000-delta-ora-hollandse",
+    "no": 202,
+    "divisionId": "premier",
+    "date": "2026-11-29",
+    "time": "20:00",
+    "venue": "DELTA",
+    "homeId": "premier--ora",
+    "awayId": "premier--hollandse",
+    "homeName": "ORA",
+    "awayName": "HOLLANDSE",
+    "homeGoals": 1,
+    "awayGoals": 5,
     "postponed": false,
     "note": null,
     "round": "2"
