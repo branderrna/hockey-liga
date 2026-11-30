@@ -5,7 +5,7 @@ import type { Match } from "./types.ts";
 // When the fixtures below last CHANGED — not when the sheet was last checked.
 // See the stamp logic in scripts/refresh-fixtures.ts for why the distinction
 // matters.
-export const fixturesUpdatedAt = "2026-11-30T00:29:51.790Z";
+export const fixturesUpdatedAt = "2026-11-30T00:39:54.501Z";
 
 // The live season, from HELPER!B1. Generated rather than hand-kept so the label
 // on the site follows the sheet through a rollover without a code change.
@@ -4752,8 +4752,8 @@ export const matches: Match[] = [
     "awayId": "women--oldham",
     "homeName": "CRESCENT",
     "awayName": "OLDHAM",
-    "homeGoals": null,
-    "awayGoals": null,
+    "homeGoals": 1,
+    "awayGoals": 1,
     "postponed": false,
     "note": null,
     "round": "1"
@@ -4820,8 +4820,8 @@ export const matches: Match[] = [
     "awayId": "women--sg-masters",
     "homeName": "SINGAPORE POLYTECHNIC",
     "awayName": "SG MASTERS",
-    "homeGoals": null,
-    "awayGoals": null,
+    "homeGoals": 0,
+    "awayGoals": 3,
     "postponed": false,
     "note": null,
     "round": "1"
