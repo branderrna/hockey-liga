@@ -5,7 +5,7 @@ import type { Match } from "./types.ts";
 // When the fixtures below last CHANGED — not when the sheet was last checked.
 // See the stamp logic in scripts/refresh-fixtures.ts for why the distinction
 // matters.
-export const fixturesUpdatedAt = "2026-11-25T15:26:23.486Z";
+export const fixturesUpdatedAt = "2026-11-30T00:06:19.758Z";
 
 // The live season, from HELPER!B1. Generated rather than hand-kept so the label
 // on the site follows the sheet through a rollover without a code change.
@@ -4446,8 +4446,8 @@ export const matches: Match[] = [
     "awayId": "women--jansenites",
     "homeName": "TORNADOS",
     "awayName": "JANSENITES",
-    "homeGoals": null,
-    "awayGoals": null,
+    "homeGoals": 1,
+    "awayGoals": 1,
     "postponed": false,
     "note": null,
     "round": "1"
@@ -4468,6 +4468,91 @@ export const matches: Match[] = [
     "postponed": false,
     "note": null,
     "round": "1"
+  },
+  {
+    "id": "m-2026-11-22-1900-delta-singapore-khalsa-association-jansenites",
+    "no": 195,
+    "divisionId": "premier",
+    "date": "2026-11-22",
+    "time": "19:00",
+    "venue": "DELTA",
+    "homeId": "premier--singapore-khalsa-association",
+    "awayId": "premier--jansenites",
+    "homeName": "SINGAPORE KHALSA ASSOCIATION",
+    "awayName": "JANSENITES",
+    "homeGoals": 3,
+    "awayGoals": 5,
+    "postponed": false,
+    "note": null,
+    "round": "2"
+  },
+  {
+    "id": "m-2026-11-24-1700-ccab-ejc-tannibellies-crescent-fire-horse",
+    "no": 2,
+    "divisionId": "u21-girls",
+    "date": "2026-11-24",
+    "time": "17:00",
+    "venue": "CCAB",
+    "homeId": "u21-girls--ejc-tannibellies",
+    "awayId": "u21-girls--crescent-fire-horse",
+    "homeName": "EJC TANNIBELLIES",
+    "awayName": "CRESCENT FIRE HORSE",
+    "homeGoals": 5,
+    "awayGoals": 0,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-11-25-1900-delta-hollandse-tornados",
+    "no": 154,
+    "divisionId": "women",
+    "date": "2026-11-25",
+    "time": "19:00",
+    "venue": "DELTA",
+    "homeId": "women--hollandse",
+    "awayId": "women--tornados",
+    "homeName": "HOLLANDSE",
+    "awayName": "TORNADOS",
+    "homeGoals": 2,
+    "awayGoals": 2,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-11-25-2000-delta-tornados-sg-masters",
+    "no": 90,
+    "divisionId": "women",
+    "date": "2026-11-25",
+    "time": "20:00",
+    "venue": "DELTA",
+    "homeId": "women--tornados",
+    "awayId": "women--sg-masters",
+    "homeName": "TORNADOS",
+    "awayName": "SG MASTERS",
+    "homeGoals": 1,
+    "awayGoals": 3,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-11-25-2100-delta-hollandse-tornados",
+    "no": 147,
+    "divisionId": "premier",
+    "date": "2026-11-25",
+    "time": "21:00",
+    "venue": "DELTA",
+    "homeId": "premier--hollandse",
+    "awayId": "premier--tornados",
+    "homeName": "HOLLANDSE",
+    "awayName": "TORNADOS",
+    "homeGoals": null,
+    "awayGoals": null,
+    "postponed": false,
+    "note": null,
+    "round": "2"
   },
   {
     "id": "m-2026-11-28-1500-ccab-lion-city-hockey-club-jansenites",
