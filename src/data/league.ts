@@ -4,7 +4,7 @@ import * as generated from "./matches.generated.ts";
 export type { ActiveLiga, DivisionId, Match, Team };
 
 const SEASON_START = "2026-08-02";
-const SEASON_END = "2026-11-29";
+const SEASON_END = "2026-12-02";
 const SEASON_YEAR = SEASON_START.slice(0, 4);
 
 /*
