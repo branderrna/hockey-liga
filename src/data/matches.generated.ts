@@ -5,7 +5,7 @@ import type { Match } from "./types.ts";
 // When the fixtures below last CHANGED — not when the sheet was last checked.
 // See the stamp logic in scripts/refresh-fixtures.ts for why the distinction
 // matters.
-export const fixturesUpdatedAt = "2026-11-30T23:04:16.234Z";
+export const fixturesUpdatedAt = "2026-12-05T01:34:36.212Z";
 
 // The live season, from HELPER!B1. Generated rather than hand-kept so the label
 // on the site follows the sheet through a rollover without a code change.
@@ -4907,6 +4907,23 @@ export const matches: Match[] = [
     "awayName": "HOLLANDSE",
     "homeGoals": 1,
     "awayGoals": 5,
+    "postponed": false,
+    "note": null,
+    "round": "2"
+  },
+  {
+    "id": "m-2026-12-02-1900-delta-hollandse-team-h-i",
+    "no": 180,
+    "divisionId": "premier",
+    "date": "2026-12-02",
+    "time": "19:00",
+    "venue": "DELTA",
+    "homeId": "premier--hollandse",
+    "awayId": "premier--team-h-i",
+    "homeName": "HOLLANDSE",
+    "awayName": "TEAM H.I.",
+    "homeGoals": 4,
+    "awayGoals": 0,
     "postponed": false,
     "note": null,
     "round": "2"
