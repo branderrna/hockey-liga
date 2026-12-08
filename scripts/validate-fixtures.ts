@@ -26,6 +26,7 @@ assert.equal(isCalendarDate("2026-02-28"), true, "valid calendar date rejected")
 assert.equal(isCalendarDate("2026-02-31"), false, "impossible calendar date accepted");
 assert.ok(isCalendarDate(SEASON.start), `invalid season start: ${SEASON.start}`);
 assert.ok(isCalendarDate(SEASON.end), `invalid season end: ${SEASON.end}`);
+assert.equal(SEASON.end, "2026-12-31", "season end must include fixtures through 31 December 2026");
 assert.ok(SEASON.start <= SEASON.end, "season start is after season end");
 
 const updatedAt = new Date(fixturesUpdatedAt);
