@@ -95,3 +95,35 @@ exceptions, and which violations should block a refresh versus be warnings.
 Once settled, document rules by header (not physical column position) and add
 focused validation/tests. Keep the Notes grammar and its Notes-only audit scope
 separate.
+
+## Per-season fixture date bounds
+
+`src/data/league.ts` currently owns `SEASON_START` and `SEASON_END`, while
+`scripts/refresh-fixtures.ts` stamps the yearless Sheet dates from the start date
+and `scripts/validate-fixtures.ts` rejects matches beyond the end. A valid
+schedule extension can therefore stop the entire refresh until code is changed.
+
+**To change:** make the active season's year and bounds explicit season
+configuration read by the refresh and validator. Keep calendar-date and
+season-range checks, but let league operations extend the season without a code
+PR. Do not derive the end solely from the last fixture row: that can hide an
+omitted fixture or accept a plausible typo.
+
+**Blocked on:** choosing the configuration owner and schema; source-Sheet
+configuration is preferred for routine schedule changes.
+
+## Refresh-trigger health monitoring
+
+The live refresh depends on the Sheet edit/debounce trigger, with a daily GitHub
+schedule as a safety net. In the recent stale-results case, the workbook was
+modified after the last refresh but no newer workflow run was visible before the
+manual refresh. The available evidence does not establish whether the Apps
+Script trigger failed or the change did not invoke it.
+
+**To change:** correlate a live-source revision/fingerprint with its workflow
+run, generated-data commit, and downstream deploy. Alert if a pending live change
+has no matching refresh or deploy within the expected window; retain the
+last-known-good data and daily fallback.
+
+**Blocked on:** choosing the freshness target and alert destination, and
+checking Apps Script executions before attributing the incident to the trigger.
