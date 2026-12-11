@@ -5,7 +5,7 @@ import type { Match } from "./types.ts";
 // When the fixtures below last CHANGED — not when the sheet was last checked.
 // See the stamp logic in scripts/refresh-fixtures.ts for why the distinction
 // matters.
-export const fixturesUpdatedAt = "2026-12-10T03:27:11.781Z";
+export const fixturesUpdatedAt = "2026-12-11T09:35:14.466Z";
 
 // The live season, from HELPER!B1. Generated rather than hand-kept so the label
 // on the site follows the sheet through a rollover without a code change.
@@ -5199,5 +5199,22 @@ export const matches: Match[] = [
     "postponed": false,
     "note": null,
     "round": "1"
+  },
+  {
+    "id": "m-2026-12-13-1900-delta-ora-tornados",
+    "no": 136,
+    "divisionId": "premier",
+    "date": "2026-12-13",
+    "time": "19:00",
+    "venue": "DELTA",
+    "homeId": "premier--ora",
+    "awayId": "premier--tornados",
+    "homeName": "ORA",
+    "awayName": "TORNADOS",
+    "homeGoals": null,
+    "awayGoals": null,
+    "postponed": false,
+    "note": null,
+    "round": "2"
   }
 ];
