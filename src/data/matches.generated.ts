@@ -5,7 +5,7 @@ import type { Match } from "./types.ts";
 // When the fixtures below last CHANGED — not when the sheet was last checked.
 // See the stamp logic in scripts/refresh-fixtures.ts for why the distinction
 // matters.
-export const fixturesUpdatedAt = "2026-12-13T07:52:41.219Z";
+export const fixturesUpdatedAt = "2026-12-14T08:29:13.776Z";
 
 // The live season, from HELPER!B1. Generated rather than hand-kept so the label
 // on the site follows the sheet through a rollover without a code change.
@@ -5133,6 +5133,40 @@ export const matches: Match[] = [
     "round": "1"
   },
   {
+    "id": "m-2026-12-12-1800-delta-theresian-fielders-oldham",
+    "no": 155,
+    "divisionId": "women",
+    "date": "2026-12-12",
+    "time": "18:00",
+    "venue": "DELTA",
+    "homeId": "women--theresian-fielders",
+    "awayId": "women--oldham",
+    "homeName": "THERESIAN FIELDERS",
+    "awayName": "OLDHAM",
+    "homeGoals": 5,
+    "awayGoals": 0,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-12-13-1500-ccab-tornados-oldham",
+    "no": 114,
+    "divisionId": "women",
+    "date": "2026-12-13",
+    "time": "15:00",
+    "venue": "CCAB",
+    "homeId": "women--tornados",
+    "awayId": "women--oldham",
+    "homeName": "TORNADOS",
+    "awayName": "OLDHAM",
+    "homeGoals": 5,
+    "awayGoals": 0,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
     "id": "m-2026-12-13-1500-delta-theresian-fielders-silversticks-senoritas",
     "no": 216,
     "divisionId": "women",
@@ -5143,8 +5177,8 @@ export const matches: Match[] = [
     "awayId": "women--silversticks-senoritas",
     "homeName": "THERESIAN FIELDERS",
     "awayName": "SILVERSTICKS SENORITAS",
-    "homeGoals": null,
-    "awayGoals": null,
+    "homeGoals": 6,
+    "awayGoals": 2,
     "postponed": false,
     "note": null,
     "round": "1"
@@ -5160,8 +5194,8 @@ export const matches: Match[] = [
     "awayId": "women--singapore-polytechnic",
     "homeName": "JANSENITES",
     "awayName": "SINGAPORE POLYTECHNIC",
-    "homeGoals": null,
-    "awayGoals": null,
+    "homeGoals": 1,
+    "awayGoals": 2,
     "postponed": false,
     "note": null,
     "round": "1"
@@ -5177,8 +5211,8 @@ export const matches: Match[] = [
     "awayId": "women--hollandse",
     "homeName": "TEAM H.I.",
     "awayName": "HOLLANDSE",
-    "homeGoals": null,
-    "awayGoals": null,
+    "homeGoals": 1,
+    "awayGoals": 2,
     "postponed": false,
     "note": null,
     "round": "1"
@@ -5194,8 +5228,8 @@ export const matches: Match[] = [
     "awayId": "women--hypernovas",
     "homeName": "ORA",
     "awayName": "HYPERNOVAS",
-    "homeGoals": null,
-    "awayGoals": null,
+    "homeGoals": 0,
+    "awayGoals": 0,
     "postponed": false,
     "note": null,
     "round": "1"
@@ -5211,8 +5245,8 @@ export const matches: Match[] = [
     "awayId": "premier--tornados",
     "homeName": "ORA",
     "awayName": "TORNADOS",
-    "homeGoals": null,
-    "awayGoals": null,
+    "homeGoals": 1,
+    "awayGoals": 3,
     "postponed": false,
     "note": null,
     "round": "2"
