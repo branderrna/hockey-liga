@@ -5,7 +5,7 @@ import type { Match } from "./types.ts";
 // When the fixtures below last CHANGED — not when the sheet was last checked.
 // See the stamp logic in scripts/refresh-fixtures.ts for why the distinction
 // matters.
-export const fixturesUpdatedAt = "2026-12-14T08:29:13.776Z";
+export const fixturesUpdatedAt = "2026-12-15T14:33:46.496Z";
 
 // The live season, from HELPER!B1. Generated rather than hand-kept so the label
 // on the site follows the sheet through a rollover without a code change.
@@ -4929,6 +4929,23 @@ export const matches: Match[] = [
     "round": "2"
   },
   {
+    "id": "m-2026-12-05-1630-delta-jansenites-theresian-fielders",
+    "no": 190,
+    "divisionId": "women",
+    "date": "2026-12-05",
+    "time": "16:30",
+    "venue": "DELTA",
+    "homeId": "women--jansenites",
+    "awayId": "women--theresian-fielders",
+    "homeName": "JANSENITES",
+    "awayName": "THERESIAN FIELDERS",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
     "id": "m-2026-12-05-1700-delta-scc-crescent-fire-horse",
     "no": 23,
     "divisionId": "u21-girls",
@@ -5250,5 +5267,22 @@ export const matches: Match[] = [
     "postponed": false,
     "note": null,
     "round": "2"
+  },
+  {
+    "id": "m-2026-12-14-2000-delta-hypernovas-lion-city-hockey-club",
+    "no": 57,
+    "divisionId": "women",
+    "date": "2026-12-14",
+    "time": "20:00",
+    "venue": "DELTA",
+    "homeId": "women--hypernovas",
+    "awayId": "women--lion-city-hockey-club",
+    "homeName": "HYPERNOVAS",
+    "awayName": "LION CITY HOCKEY CLUB",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "postponed": false,
+    "note": null,
+    "round": "1"
   }
 ];
