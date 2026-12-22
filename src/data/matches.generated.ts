@@ -5,7 +5,7 @@ import type { Match } from "./types.ts";
 // When the fixtures below last CHANGED — not when the sheet was last checked.
 // See the stamp logic in scripts/refresh-fixtures.ts for why the distinction
 // matters.
-export const fixturesUpdatedAt = "2026-12-15T14:33:46.496Z";
+export const fixturesUpdatedAt = "2026-12-22T01:11:52.353Z";
 
 // The live season, from HELPER!B1. Generated rather than hand-kept so the label
 // on the site follows the sheet through a rollover without a code change.
@@ -5284,5 +5284,107 @@ export const matches: Match[] = [
     "postponed": false,
     "note": null,
     "round": "1"
+  },
+  {
+    "id": "m-2026-12-16-2000-delta-silversticks-senoritas-tornados",
+    "no": 55,
+    "divisionId": "women",
+    "date": "2026-12-16",
+    "time": "20:00",
+    "venue": "DELTA",
+    "homeId": "women--silversticks-senoritas",
+    "awayId": "women--tornados",
+    "homeName": "SILVERSTICKS SENORITAS",
+    "awayName": "TORNADOS",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-12-20-1500-delta-oldham-hypernovas",
+    "no": 87,
+    "divisionId": "women",
+    "date": "2026-12-20",
+    "time": "15:00",
+    "venue": "DELTA",
+    "homeId": "women--oldham",
+    "awayId": "women--hypernovas",
+    "homeName": "OLDHAM",
+    "awayName": "HYPERNOVAS",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-12-20-1700-delta-singapore-polytechnic-ora",
+    "no": 96,
+    "divisionId": "women",
+    "date": "2026-12-20",
+    "time": "17:00",
+    "venue": "DELTA",
+    "homeId": "women--singapore-polytechnic",
+    "awayId": "women--ora",
+    "homeName": "SINGAPORE POLYTECHNIC",
+    "awayName": "ORA",
+    "homeGoals": 4,
+    "awayGoals": 1,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-12-20-1800-delta-sn-alumni-silversticks-senoritas",
+    "no": 97,
+    "divisionId": "women",
+    "date": "2026-12-20",
+    "time": "18:00",
+    "venue": "DELTA",
+    "homeId": "women--sn-alumni",
+    "awayId": "women--silversticks-senoritas",
+    "homeName": "SN ALUMNI",
+    "awayName": "SILVERSTICKS SENORITAS",
+    "homeGoals": 0,
+    "awayGoals": 2,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-12-20-1900-delta-ora-silversticks-senoritas",
+    "no": 171,
+    "divisionId": "women",
+    "date": "2026-12-20",
+    "time": "19:00",
+    "venue": "DELTA",
+    "homeId": "women--ora",
+    "awayId": "women--silversticks-senoritas",
+    "homeName": "ORA",
+    "awayName": "SILVERSTICKS SENORITAS",
+    "homeGoals": 0,
+    "awayGoals": 4,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-12-20-2000-delta-ora-thisisri",
+    "no": 151,
+    "divisionId": "premier",
+    "date": "2026-12-20",
+    "time": "20:00",
+    "venue": "DELTA",
+    "homeId": "premier--ora",
+    "awayId": "premier--thisisri",
+    "homeName": "ORA",
+    "awayName": "THISISRI",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "postponed": false,
+    "note": null,
+    "round": "2"
   }
 ];
