@@ -5,7 +5,7 @@ import type { Match } from "./types.ts";
 // When the fixtures below last CHANGED — not when the sheet was last checked.
 // See the stamp logic in scripts/refresh-fixtures.ts for why the distinction
 // matters.
-export const fixturesUpdatedAt = "2026-12-22T23:40:26.099Z";
+export const fixturesUpdatedAt = "2026-12-23T23:39:27.381Z";
 
 // The live season, from HELPER!B1. Generated rather than hand-kept so the label
 // on the site follows the sheet through a rollover without a code change.
@@ -5403,5 +5403,39 @@ export const matches: Match[] = [
     "postponed": false,
     "note": null,
     "round": "2"
+  },
+  {
+    "id": "m-2026-12-23-1900-ccab-silversticks-senoritas-lion-city-hockey-club",
+    "no": 157,
+    "divisionId": "women",
+    "date": "2026-12-23",
+    "time": "19:00",
+    "venue": "CCAB",
+    "homeId": "women--silversticks-senoritas",
+    "awayId": "women--lion-city-hockey-club",
+    "homeName": "SILVERSTICKS SENORITAS",
+    "awayName": "LION CITY HOCKEY CLUB",
+    "homeGoals": 6,
+    "awayGoals": 0,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-12-23-2000-ccab-singapore-polytechnic-hypernovas",
+    "no": 111,
+    "divisionId": "women",
+    "date": "2026-12-23",
+    "time": "20:00",
+    "venue": "CCAB",
+    "homeId": "women--singapore-polytechnic",
+    "awayId": "women--hypernovas",
+    "homeName": "SINGAPORE POLYTECHNIC",
+    "awayName": "HYPERNOVAS",
+    "homeGoals": 5,
+    "awayGoals": 0,
+    "postponed": false,
+    "note": null,
+    "round": "1"
   }
 ];
