@@ -5,7 +5,9 @@ import {
   bracketsOf,
   matchesOf,
   collapseKnockoutMatches,
+  gameCountOf,
   isKnockoutRound,
+  isReplayed,
   knockoutStage,
   latestWeekendKey,
   numericRoundsOf,
@@ -348,4 +350,26 @@ test("the default tab is the latest match day to have started, midweek included"
   assert.equal(latest("2026-11-02"), "2026-11-02"); // Monday after a weekend
   assert.equal(latest("2026-11-05"), "2026-11-04"); // no game today: the last one played
   assert.equal(latest("2026-12-25"), "2026-11-07");
+});
+
+test("a postponed game and its replay count as one game", () => {
+  const rows = [
+    match({ id: "off", no: 1, date: "2026-02-07", postponed: true }),
+    match({ id: "off-again", no: 1, date: "2026-02-14", postponed: true }),
+    match({ id: "on", no: 1, date: "2026-02-18", homeGoals: 2, awayGoals: 1 }),
+    match({ id: "waiting", no: 2, date: "2026-02-21", postponed: true }),
+    match({ id: "normal", no: 3, date: "2026-02-22", homeGoals: 0, awayGoals: 0 }),
+    match({ id: "upcoming", no: 4, date: "2026-02-28" }),
+  ];
+  assert.deepEqual(gameCountOf(rows), { played: 2, postponed: 1, total: 4 });
+});
+
+test("only the row a game moved to reads as replayed", () => {
+  const noted = (note: string | null) => isReplayed(match({ note }));
+  assert.equal(noted("Moved from 2 Aug 15:00. Resumed from 2 Aug"), true);
+  assert.equal(noted("6th vs 8th. Moved from 10 Oct 18:00"), true);
+  assert.equal(noted("Moved to 13 Oct 17:00"), false);
+  assert.equal(noted("Time changed from 18:00 to 16:00"), false);
+  assert.equal(noted("Venue changed from CCAB to DELTA"), false);
+  assert.equal(noted(null), false);
 });

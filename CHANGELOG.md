@@ -11,6 +11,27 @@ were wrong. The visitor-facing release notes shown in the site's footer live in
 
 Versions before 0.6.0 were assigned retroactively; see that document for how.
 
+## 0.10.3 — 2026-12-24
+
+**Games are counted as games, and a bad sheet row stops before `main`**
+
+- The liga header counted rows, and a postponed game has one row per date it was
+  given, so Premier read "50 of 78 games played" in a season of 52. `gameCountOf`
+  counts game numbers instead, which are unique within a liga in both seasons.
+  My team's fixture heading had the same fault and uses the same count; its
+  "postponed" is now the games still waiting, not every date that fell through.
+- `isReplayed` looked for "shifted from". The Notes grammar in 0.10.0 rewrote
+  every such note to "Moved from", so the tint on a replayed fixture had not
+  shown since. It matches the grammar's wording now, and is tested against it.
+- `refresh-fixtures.yml` runs `validate-fixtures` before it commits. A row the
+  validator rejects used to reach `main` and fail in `deploy.yml` afterwards,
+  which blocked every deploy until the sheet was corrected: from 23 to 25
+  November, and again on 5 December. A bad row still holds back new results, but
+  the failed run is now the refresh itself and `main` stays deployable.
+- TanStack Start 1.168.61 and Router 1.170.42, for GHSA-qx66-fv34-fjm8: reflected
+  XSS through a server function's response, which the completed ligas use.
+  `seroval`, which decodes those requests, moves to 1.9.5 for its own advisories.
+
 ## 0.10.2 — 2026-11-22
 
 **Weekday games get their own schedule tab**

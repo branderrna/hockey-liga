@@ -22,6 +22,15 @@ type Release = {
  * cannot disagree with the newest entry in the history behind it.
  */
 const CURRENT: Release = {
+  version: "0.10.3",
+  date: "2026-12-24",
+  notes: [
+    "The games-played count no longer counts a postponed game and its replay as two, so the total is the real number of games in the liga.",
+    "A game moved from another date is tinted in the schedule again.",
+  ],
+};
+
+const PREVIOUS: Release = {
   version: "0.10.2",
   date: "2026-11-22",
   notes: [
@@ -29,7 +38,7 @@ const CURRENT: Release = {
   ],
 };
 
-const PREVIOUS: Release = {
+const OLDER_0_10_1: Release = {
   version: "0.10.1",
   date: "2026-09-13",
   notes: [
@@ -85,6 +94,7 @@ export const CURRENT_VERSION = CURRENT.version;
 export const releases: Release[] = [
   CURRENT,
   PREVIOUS,
+  OLDER_0_10_1,
   OLDER_0_10_0,
   OLDER_0_9_1,
   OLDER_0_9_0,

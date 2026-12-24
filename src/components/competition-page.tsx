@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AppShell } from "@/components/site";
 import {
+  gameCountOf,
   hasKnockoutOf,
   isLeagueRound,
   isPlayed,
@@ -54,6 +55,7 @@ export function CompetitionPage({
   const [localView, setLocalView] = useState<CompetitionView>(view);
   const divisionId = liga.divisionId;
   const divisionTeams = teamsOf(dataset, divisionId);
+  const games = gameCountOf(matchesOf(dataset, divisionId));
   const selectedTeamId = teamId && divisionTeams.some((team) => team.id === teamId) ? teamId : null;
   const views: CompetitionView[] = selectedTeamId
     ? ["schedule", "table", "my-team"]
@@ -78,8 +80,7 @@ export function CompetitionPage({
           </p>
           <h1 className="mt-2 text-3xl sm:text-4xl">{liga.name}</h1>
           <p className="meta-mono mt-2">
-            {divisionTeams.length} teams · {matchesOf(dataset, divisionId).filter(isPlayed).length}{" "}
-            of {matchesOf(dataset, divisionId).length} games played
+            {divisionTeams.length} teams · {games.played} of {games.total} games played
           </p>
 
           {teamPicker ? <div className="mt-5 max-w-xs">{teamPicker}</div> : null}
@@ -691,8 +692,7 @@ function MyTeamView({
   const fixtures = matchesOf(dataset, divisionId).filter(
     (match) => match.homeId === teamId || match.awayId === teamId,
   );
-  const played = fixtures.filter(isPlayed).length;
-  const postponed = fixtures.filter((match) => match.postponed).length;
+  const games = gameCountOf(fixtures);
 
   return (
     <div className="animate-rise">
@@ -716,8 +716,8 @@ function MyTeamView({
 
       <section className="mt-12">
         <h2 className="label-eyebrow border-b border-border pb-2">
-          Fixtures · {played} played
-          {postponed > 0 ? ` · ${postponed} postponed` : ""} · {fixtures.length} total
+          Fixtures · {games.played} played
+          {games.postponed > 0 ? ` · ${games.postponed} postponed` : ""} · {games.total} total
         </h2>
         <ul>
           {fixtures.map((match) => (
