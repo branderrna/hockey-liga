@@ -1,63 +1,26 @@
-export const ARCHIVE_SEASON = {
-  id: "2026-1",
-  label: "2026/1",
-  name: "Hockey Liga 2026/1",
-  year: "2026",
-  start: "2026-02-07",
-  end: "2026-07-04",
-} as const;
+import { SEASON, completedSeasons, ligas } from "./league.ts";
+import type { Liga, Season } from "./types.ts";
 
-export type ArchiveDivisionId = "super" | "veterans" | "social" | "u14-boys" | "u14-girls";
-
-export type ArchivedLiga = {
-  slug: ArchiveDivisionId;
-  name: string;
-  short: string;
-  group: "Open" | "Youth";
-  divisionId: ArchiveDivisionId;
-};
+export type CompletedLiga = Liga & { season: Season };
 
 /**
- * Completed liga catalogue. This is display metadata only; fixtures and teams
- * are loaded from the immutable 2026/1 Google Sheet tab on the server.
+ * Every completed liga, most recent season first. This is display metadata
+ * only; fixtures and teams are read from the season's own Google Sheet tab on
+ * the server when one is opened.
  */
-export const archivedLigas: ArchivedLiga[] = [
-  {
-    slug: "super",
-    name: "Super Hockey Liga",
-    short: "Super",
-    group: "Open",
-    divisionId: "super",
-  },
-  {
-    slug: "veterans",
-    name: "Veterans Hockey Liga",
-    short: "Veterans",
-    group: "Open",
-    divisionId: "veterans",
-  },
-  {
-    slug: "social",
-    name: "Social Hockey Liga",
-    short: "Social",
-    group: "Open",
-    divisionId: "social",
-  },
-  {
-    slug: "u14-boys",
-    name: "Youth Hockey Liga — U14 Boys",
-    short: "U14 Boys",
-    group: "Youth",
-    divisionId: "u14-boys",
-  },
-  {
-    slug: "u14-girls",
-    name: "Youth Hockey Liga — U14 Girls",
-    short: "U14 Girls",
-    group: "Youth",
-    divisionId: "u14-girls",
-  },
-];
+export const completedLigas: CompletedLiga[] = completedSeasons.flatMap((season) =>
+  ligas
+    .filter((liga) => season.ligas.includes(liga.divisionId))
+    .map((liga) => ({ ...liga, season })),
+);
 
-export const archivedLigaBySlug = (slug: string) =>
-  archivedLigas.find((liga) => liga.slug === slug);
+/** Every year the site has a season for, oldest first, the live one included. */
+export const years = [
+  ...new Set([...completedSeasons, SEASON].map((season) => season.year)),
+].sort();
+
+/** The liga as a given completed season ran it, or its most recent running. */
+export const completedLiga = (slug: string, seasonSlug?: string) =>
+  completedLigas.find(
+    (liga) => liga.slug === slug && (!seasonSlug || liga.season.slug === seasonSlug),
+  );

@@ -8,23 +8,50 @@ import { NO_TEAM, useMyTeam } from "@/lib/my-team";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Hockey Liga 2026 — Schedules & League Tables" },
+      { title: `${SEASON.name} — Schedules & League Tables` },
       {
         name: "description",
-        content:
-          "Pick your liga and team to see your schedule, scores and league table for the 2026 Hockey Liga season, played across Singapore from August to November.",
+        content: `Pick your liga and team to see your schedule, scores and league table for the ${SEASON.year} Hockey Liga season, played across Singapore.`,
       },
-      { property: "og:title", content: "Hockey Liga 2026 — Schedules & League Tables" },
+      { property: "og:title", content: `${SEASON.name} — Schedules & League Tables` },
       {
         property: "og:description",
-        content: "Weekend schedules and standings across every 2026 Hockey Liga.",
+        content: `Weekend schedules and standings across every ${SEASON.year} Hockey Liga.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: LandingPage,
+  component: () => (activeLigas.length > 0 ? <LandingPage /> : <SeasonNotOutPage />),
 });
+
+/** Between a new season being switched on and its fixtures being published. */
+function SeasonNotOutPage() {
+  return (
+    <LandingShell>
+      <main className="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
+        <p className="label-eyebrow">{SEASON.name}</p>
+        <h1 className="mt-6 text-3xl leading-tight font-normal tracking-tight sm:text-5xl">
+          {SEASON.year} fixtures aren&rsquo;t out yet
+        </h1>
+        <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground">
+          They&rsquo;ll appear here once they&rsquo;re published. Until then, every completed liga
+          is still here.
+        </p>
+        <Link
+          to="/ligas"
+          className="group mt-12 inline-flex items-center gap-2 rounded-sm bg-primary px-4 py-2.5 text-base font-semibold text-primary-foreground sm:text-lg"
+        >
+          See completed ligas
+          <ArrowRight
+            className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+            aria-hidden="true"
+          />
+        </Link>
+      </main>
+    </LandingShell>
+  );
+}
 
 function LandingPage() {
   const { divisionId, teamId, setMyTeam } = useMyTeam();

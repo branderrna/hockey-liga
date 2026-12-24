@@ -3,12 +3,21 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
-import { divisions, SEASON, standings, teams } from "../src/data/league.ts";
-import { fixturesUpdatedAt, matches } from "../src/data/matches.generated.ts";
+import {
+  activeLigas,
+  completedSeasons,
+  ligas,
+  matches,
+  SEASON,
+  seasons,
+  standings,
+  teams,
+} from "../src/data/league.ts";
+import { fixturesUpdatedAt, seasonLabel } from "../src/data/matches.generated.ts";
 import { CURRENT_VERSION, releases } from "../src/data/versions.ts";
 import type { DivisionId } from "../src/data/types.ts";
 
-const divisionIds = new Set(divisions.map((division) => division.id));
+const divisionIds = new Set(ligas.map((liga) => liga.divisionId));
 const teamById = new Map(teams.map((team) => [team.id, team]));
 const seenMatchIds = new Set<string>();
 const seenTeamIds = new Set<string>();
@@ -24,10 +33,27 @@ const isCalendarDate = (value: string) => {
 
 assert.equal(isCalendarDate("2026-02-28"), true, "valid calendar date rejected");
 assert.equal(isCalendarDate("2026-02-31"), false, "impossible calendar date accepted");
-assert.ok(isCalendarDate(SEASON.start), `invalid season start: ${SEASON.start}`);
-assert.ok(isCalendarDate(SEASON.end), `invalid season end: ${SEASON.end}`);
-assert.equal(SEASON.end, "2026-12-31", "season end must include fixtures through 31 December 2026");
-assert.ok(SEASON.start <= SEASON.end, "season start is after season end");
+
+// Compared against the generated file, not SEASON: league.ts falls back to a
+// listed season when the label is missing or unknown, which would hide it here.
+assert.equal(SEASON.label, seasonLabel, `league.ts does not list season "${seasonLabel}"`);
+assert.equal(new Set(seasons.map((season) => season.gid)).size, seasons.length, "duplicate gid");
+for (const [index, season] of seasons.entries()) {
+  assert.match(season.label, /^\d{4}\/\d$/, `malformed season label: ${season.label}`);
+  assert.ok(isCalendarDate(season.start), `invalid start of ${season.label}: ${season.start}`);
+  assert.ok(isCalendarDate(season.end), `invalid end of ${season.label}: ${season.end}`);
+  assert.ok(season.start <= season.end, `${season.label} starts after it ends`);
+  // One year is stamped onto every date, so a season cannot cross into another.
+  assert.equal(season.start.slice(0, 4), season.year, `${season.label} starts in another year`);
+  assert.equal(season.end.slice(0, 4), season.year, `${season.label} ends in another year`);
+  const previous = seasons[index - 1];
+  if (previous) {
+    assert.ok(previous.end < season.start, `${previous.label} overlaps ${season.label}`);
+  }
+}
+for (const season of completedSeasons) {
+  assert.ok(season.ligas.length > 0, `completed season ${season.label} lists no ligas`);
+}
 
 const updatedAt = new Date(fixturesUpdatedAt);
 assert.ok(
@@ -99,9 +125,9 @@ for (const version of listed) {
   assert.ok(logged.has(version), `${version} is in versions.ts but missing from CHANGELOG.md`);
 }
 
-for (const division of divisions) {
-  assert.ok(!seenDivisionIds.has(division.id), `duplicate division id: ${division.id}`);
-  seenDivisionIds.add(division.id);
+for (const { divisionId } of ligas) {
+  assert.ok(!seenDivisionIds.has(divisionId), `duplicate division id: ${divisionId}`);
+  seenDivisionIds.add(divisionId);
 }
 
 for (const team of teams) {
@@ -249,24 +275,24 @@ const calculateExpectedStandings = (divisionId: DivisionId) => {
   return expected;
 };
 
-for (const division of divisions) {
-  const expected = calculateExpectedStandings(division.id);
-  const rows = standings(division.id);
+for (const { divisionId } of ligas) {
+  const expected = calculateExpectedStandings(divisionId);
+  const rows = standings(divisionId);
   const rowIds = rows.map((row) => row.team.id);
   const expectedIds = [...expected.keys()];
 
-  assert.equal(rows.length, expected.size, `standings team count mismatch: ${division.id}`);
-  assert.equal(new Set(rowIds).size, rowIds.length, `duplicate standings team: ${division.id}`);
+  assert.equal(rows.length, expected.size, `standings team count mismatch: ${divisionId}`);
+  assert.equal(new Set(rowIds).size, rowIds.length, `duplicate standings team: ${divisionId}`);
   assert.deepEqual(
     [...rowIds].sort(),
     [...expectedIds].sort(),
-    `standings team membership mismatch: ${division.id}`,
+    `standings team membership mismatch: ${divisionId}`,
   );
 
   for (const row of rows) {
     assert.equal(
       row.team.divisionId,
-      division.id,
+      divisionId,
       `standings team is in the wrong division: ${row.team.id}`,
     );
     const expectedRow = expected.get(row.team.id);
@@ -302,5 +328,5 @@ for (const division of divisions) {
 }
 
 console.log(
-  `fixture validation passed: ${matches.length} matches, ${teams.length} teams, ${divisions.length} divisions`,
+  `fixture validation passed: ${SEASON.label}, ${matches.length} matches, ${teams.length} teams, ${activeLigas.length} ligas`,
 );

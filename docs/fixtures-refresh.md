@@ -73,13 +73,34 @@ several header cells blanked, so it is not usable for the fixture fetch.
 
 ### Rolling over to a new season
 
-Create the tab, then set `HELPER!B1` to its name and `C1` to its gid (visible in
-the URL as `#gid=` when the tab is open). No code change and no redeploy.
+Every season the site knows is listed in `seasons` in `src/data/league.ts`, with
+its tab's gid and the dates it may use. Once a season is listed there, switching to
+it is a sheet edit:
 
-Two things are still hand-kept in `src/data/league.ts`: the season's `start` and
-`end` dates, which stamp the sheet's year-less dates and bound validation, and the
-team list. `HELPER` does not describe completed seasons — those keep their own tab
-reference in `src/data/archive-loader.ts`.
+1. Check the new tab's header row still reads `No.`, `Day & Date` and so on. It is
+   usually a copy of the last season's, mistakes included.
+2. Set `HELPER!B1` to the tab's name and `C1` to its gid (visible in the URL as
+   `#gid=` when the tab is open). Change both: a name from one season with the gid
+   of another is refused.
+3. Run "Refresh fixtures from Google Sheet" from the Actions tab, or wait for the
+   daily run. A `HELPER` edit does not trigger a refresh by itself.
+
+The site then shows the new season, and the one it replaced moves to the completed
+ligas, read from its own tab. The ligas on show come from the new tab's
+fixtures. **A tab with no fixtures yet is fine**: the site says the fixtures are not
+out. What the refresh refuses is a tab whose rows are all unreadable, or a season
+that had fixtures and suddenly has none. Both leave the site as it was.
+
+Nothing switches on a date. The site stays on the old season until `HELPER` changes.
+
+By hand, in `src/data/league.ts`, when convenient rather than before the switch:
+
+- **The season's teams**, in `rosters`. Without a list the teams are whatever names
+  the fixtures use, so a misspelt name becomes another team instead of failing the
+  refresh.
+- **The season's `ligas`**, once known. The validator requires it before the
+  _next_ season can take over, because the menus list completed ligas from it.
+- **The next season itself**, with its gid and dates.
 
 Expected columns on a season tab (header row, any order, matched by name — a stray trailing space
 in a header like `"Score "` is tolerated):
@@ -149,10 +170,10 @@ shape; see [BACKLOG.md](../BACKLOG.md).
   `4 - 5`). The site keeps the full-time score as the main scoreline and shows the
   shootout result in parentheses below it.
 
-The completed `2026/1` tab is the archive's source of truth. It is treated as
-immutable after the one-time import/backfill: the site reads that tab server-side
-when a completed liga is opened, and no generated archive fixture file is stored
-in the repository or shipped as a frontend module.
+A completed season's own tab is the archive's source of truth. It is treated as
+immutable once the season is over: the site reads that tab server-side when a
+completed liga is opened, and no generated archive fixture file is stored in the
+repository or shipped as a frontend module. Do not delete or repurpose one.
 
 "Immutable" means results are not restated, not that typos have to stand. Super
 called Tornados Hockey Club `TORNADOS` in four Round 2 rows, which split the club
@@ -163,13 +184,13 @@ in the parser is invisible from the sheet and has to be carried forever. The tea
 count in `validate-archive-fixtures.ts` is what catches a split club: a rename
 that adds a team fails the check.
 
-### Why this tab needs its own safety net
+### Why these tabs need their own safety net
 
 Every other route into the site passes a gate. A live-tab edit runs the refresh
 script, `npm test`, and the whole of `checks.yml` before a Worker is published,
-so a malformed row fails the build and the last good data stays up. The `2026/1`
-tab has none of that, because none of it happens: the tab is read on request,
-with no script, no test, no commit and no deploy in between. An edit is live as
+so a malformed row fails the build and the last good data stays up. A completed
+season's tab has none of that, because none of it happens: the tab is read on
+request, with no script, no test, no commit and no deploy in between. An edit is live as
 soon as a server instance next reads it.
 
 Two things cover that gap, deliberately split:
@@ -177,7 +198,8 @@ Two things cover that gap, deliberately split:
 - **The site survives a bad row.** `parseArchiveCsv` drops a row it cannot read
   and returns it in `issues` instead of throwing, and the completed liga page
   shows the count with the rows behind a summary. Without this, one mistyped
-  score took all five completed ligas down together, since they share one parse.
+  score took every completed liga of a season down together, since they share one
+  parse.
   A header row that no longer names `Home`, `Score` and `Away` still throws:
   that is not one bad row, it means the tab has stopped being a fixture list.
 - **You get told.** `.github/workflows/validate-archive.yml` runs the validator
@@ -196,11 +218,11 @@ Validate the source yourself, without writing anything, with:
 npm run validate-archive-fixtures
 ```
 
-That check confirms every row still reads, plus the expected match, team,
-knockout, play-in and shootout invariants against the Sheet currently published
-at the configured archive tab, along with the pool split and the shape of every
-bracket chart. Run it after editing that tab; it is the same command the weekly
-workflow runs.
+For every completed season that check confirms that each row still reads, that its
+ligas are the ones the menus list, and that every played game has two known teams.
+For `2026/1` it also holds the exact match, team, knockout, play-in and shootout
+counts and the shape of every bracket chart. Run it after editing a completed tab;
+it is the same command the weekly workflow runs.
 
 Team names are matched (case-insensitive) against the existing roster in
 `league.ts` to link a fixture to a team page/colours. A name that doesn't match
@@ -361,8 +383,14 @@ special "TBD" styling for them yet. Worth a decision before those rounds arrive.
 - **Script errors with "Could not find header row"**: the sheet's column headers
   changed. Check the live season tab's header row still contains `Home`, `Score`,
   and `Away` (extra whitespace is fine, renamed/removed columns are not).
+- **Script errors with `Could not find expected column "no"`**: the header cell in
+  column A no longer reads `No.`, usually because something was typed over it. The
+  same message names any other column that has gone missing.
 - **Script errors with "HELPER!B1 is empty" or "HELPER!C1 must be..."**: the
   `HELPER` tab is missing, renamed, or its row 1 is not `label | name | gid`.
+- **Script errors with "HELPER!B1 names..."**: B1 is a season `league.ts` does not
+  list, or C1 is still another season's gid. See "Rolling over to a new season".
+- **Script errors with "Not publishing the ... tab"**: see the same section.
 - **Sheet edits stop triggering refreshes after a tab was duplicated or
   recreated**: the new tab has a new gid. Update `HELPER!C1`. The daily cron keeps
   fixtures moving meanwhile, but it will be fetching the old tab until C1 is fixed.

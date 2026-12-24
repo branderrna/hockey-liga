@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  emptyTabProblem,
+  isPlaceholderName,
   parseCsv,
   parseDate,
   parseFixtureRows,
@@ -186,4 +188,35 @@ test("still finds the seed pairing when an operational clause follows it", () =>
     parsed.matches.map((match) => match.round),
     ["PLAY-IN", "QF3"],
   );
+});
+
+test("a side the sheet has not named yet is told apart from a team", () => {
+  for (const name of ["1ST", "4th", "2ND POOL B", "TBC", "Winner of QF1", "SF2 LOSER", "QF 3"]) {
+    assert.equal(isPlaceholderName(name), true, name);
+  }
+  for (const name of ["ORA", "THISISRI", "DC U12 BOYS", "HOLLANDSCHE CLUB 2", "MASTERS O50S"]) {
+    assert.equal(isPlaceholderName(name), false, name);
+  }
+});
+
+test("a new season's tab may be empty, but a broken one may not pass for empty", () => {
+  const header = "No.,Day & Date,Venue,Time,Category,Round,Home,Score,Away,Notes";
+  const parse = (...rows: string[]) =>
+    parseFixtureRows(parseCsv([header, ...rows].join("\n")), {
+      seasonYear: "2027",
+      categoryToDivision: { SOCIAL: "social" },
+      resolveTeamId: (_, name) => name,
+    });
+
+  // The template as it is created: a game number and a pitch, nothing scheduled.
+  const template = parse("1,,CCAB,,,,,,,");
+  assert.deepEqual(template.skippedRows, []);
+  assert.equal(emptyTabProblem(template, 0), null);
+  assert.match(emptyTabProblem(template, 319) ?? "", /had 319 fixtures/);
+
+  const unreadable = parse('1,"Saturday,_06 Feb",CCAB,1900,SOCAIL,1,EAGLES,,TORNADOS,');
+  assert.match(emptyTabProblem(unreadable, 0) ?? "", /none of its 1 row/);
+
+  const good = parse('1,"Saturday,_06 Feb",CCAB,1900,SOCIAL,1,EAGLES,,TORNADOS,');
+  assert.equal(emptyTabProblem(good, 319), null);
 });

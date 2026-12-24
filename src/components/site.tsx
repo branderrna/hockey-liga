@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useSearch } from "@tanstack/react-router";
 import {
   useCallback,
   useEffect,
@@ -7,9 +7,9 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
-import { ChevronRight, CornerUpLeft, Info, Menu, Smartphone, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, CornerUpLeft, Info, Menu, Smartphone, X } from "lucide-react";
 import { SEASON, activeLigas, fixturesUpdatedAt } from "@/data/league";
-import { archivedLigas } from "@/data/archive";
+import { completedLigas, years } from "@/data/archive";
 import { CURRENT_VERSION, releases } from "@/data/versions";
 import { ViewingAs } from "@/components/my-team-picker";
 import logo from "@/assets/liga-logo.jpg";
@@ -19,6 +19,92 @@ const navLinkClass =
 
 function SectionLabel({ children }: { children: ReactNode }) {
   return <p className="label-eyebrow px-3 pb-2 pt-6">{children}</p>;
+}
+
+const yearStepClass =
+  "rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground disabled:pointer-events-none disabled:opacity-30";
+
+/**
+ * The ligas of one year at a time. Both of a year's seasons are that year to a
+ * visitor, so they share a list: the ones being played first, then the finished
+ * ones, which carry a tag. It opens on the year of the liga on screen.
+ */
+function LigasByYear({ onNavigate }: { onNavigate?: () => void }) {
+  const { season: viewedSeason } = useSearch({ strict: false });
+  const viewedYear =
+    completedLigas.find((liga) => liga.season.slug === viewedSeason)?.season.year ?? SEASON.year;
+  const [year, setYear] = useState(viewedYear);
+  useEffect(() => setYear(viewedYear), [viewedYear]);
+
+  const index = years.indexOf(year);
+  const earlier = years[index - 1];
+  const later = years[index + 1];
+  const live = year === SEASON.year ? activeLigas : [];
+  const completed = completedLigas.filter((liga) => liga.season.year === year);
+
+  return (
+    <>
+      <div className="flex items-center justify-between px-1.5 pb-1 pt-5">
+        <button
+          type="button"
+          aria-label="Earlier year"
+          disabled={!earlier}
+          onClick={() => earlier && setYear(earlier)}
+          className={yearStepClass}
+        >
+          <ChevronLeft className="size-4" aria-hidden="true" />
+        </button>
+        <p className="text-sm font-medium tabular-nums" aria-live="polite">
+          {year}
+        </p>
+        <button
+          type="button"
+          aria-label="Later year"
+          disabled={!later}
+          onClick={() => later && setYear(later)}
+          className={yearStepClass}
+        >
+          <ChevronRight className="size-4" aria-hidden="true" />
+        </button>
+      </div>
+
+      {year === SEASON.year && live.length === 0 ? (
+        <p className="px-3 py-2 text-sm text-muted-foreground">
+          {SEASON.year} fixtures aren&rsquo;t out yet.
+        </p>
+      ) : null}
+      {live.map((liga) => (
+        <Link
+          key={liga.slug}
+          to="/liga/$slug"
+          params={{ slug: liga.slug }}
+          // A completed season can have run the same liga at the same path, so
+          // this one is only current when the URL names no season.
+          search={{ season: undefined }}
+          activeOptions={{ explicitUndefined: true }}
+          className={navLinkClass}
+          onClick={onNavigate}
+        >
+          <span className="flex-1 truncate">{liga.short}</span>
+        </Link>
+      ))}
+      {completed.map((liga) => (
+        <Link
+          key={`${liga.season.slug}-${liga.slug}`}
+          to="/liga/$slug"
+          params={{ slug: liga.slug }}
+          search={{ season: liga.season.slug }}
+          className={navLinkClass}
+          onClick={onNavigate}
+        >
+          <span className="flex-1 truncate">{liga.short}</span>
+          <span className="meta-mono shrink-0 rounded-sm border border-border px-1.5 font-normal">
+            completed
+          </span>
+        </Link>
+      ))}
+    </>
+  );
 }
 
 function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
@@ -38,31 +124,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
         Add to home screen
       </Link>
 
-      <SectionLabel>Ongoing ligas</SectionLabel>
-      {activeLigas.map((liga) => (
-        <Link
-          key={liga.slug}
-          to="/liga/$slug"
-          params={{ slug: liga.slug }}
-          className={navLinkClass}
-          onClick={onNavigate}
-        >
-          <span className="flex-1 truncate">{liga.short}</span>
-        </Link>
-      ))}
-
-      <SectionLabel>Completed ligas</SectionLabel>
-      {archivedLigas.map((liga) => (
-        <Link
-          key={liga.slug}
-          to="/liga/$slug"
-          params={{ slug: liga.slug }}
-          className={navLinkClass}
-          onClick={onNavigate}
-        >
-          <span className="flex-1 truncate">{liga.short}</span>
-        </Link>
-      ))}
+      <LigasByYear {...(onNavigate ? { onNavigate } : {})} />
 
       <div className="mt-auto border-t border-hairline px-3 pt-4">
         <p className="meta-mono">{SEASON.name}</p>
@@ -231,7 +293,9 @@ function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-hairline px-5 py-5 sm:px-8">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-end gap-x-4 gap-y-1">
-        <p className="meta-mono">Results updated {fmtUpdated(fixturesUpdatedAt)}</p>
+        {activeLigas.length > 0 ? (
+          <p className="meta-mono">Results updated {fmtUpdated(fixturesUpdatedAt)}</p>
+        ) : null}
         <VersionHistory />
       </div>
     </footer>
@@ -271,9 +335,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Menu className="size-5" />
           </button>
         </div>
-        <div className="border-t border-hairline px-3 py-2">
-          <ViewingAs />
-        </div>
+        {activeLigas.length > 0 ? (
+          <div className="border-t border-hairline px-3 py-2">
+            <ViewingAs />
+          </div>
+        ) : null}
       </header>
 
       {open ? (
@@ -305,9 +371,11 @@ export function AppShell({ children }: { children: ReactNode }) {
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="sticky top-0 z-30 hidden border-b border-hairline bg-background/90 px-8 py-2.5 backdrop-blur lg:flex lg:justify-end">
-          <ViewingAs />
-        </div>
+        {activeLigas.length > 0 ? (
+          <div className="sticky top-0 z-30 hidden border-b border-hairline bg-background/90 px-8 py-2.5 backdrop-blur lg:flex lg:justify-end">
+            <ViewingAs />
+          </div>
+        ) : null}
         {/*
          * Pages centre their own <main> with `mx-auto`, and a flex item with
          * auto cross-axis margins does not stretch — it would size to

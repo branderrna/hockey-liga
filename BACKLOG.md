@@ -9,12 +9,13 @@ and what to change when the block clears.
 Super, Veterans, Social, Youth U14 Boys and Youth U14 Girls are completed ligas.
 Their immutable fixtures and teams remain in the `2026/1` Google Sheet tab and are
 loaded server-side when a completed liga is opened. They use the same `/liga/<slug>`
-routes as ongoing ligas and appear under `COMPLETED LIGAS` in the sidebar.
+routes as ongoing ligas, with `?season=2026-1`, and are tagged `completed` under
+2026 in the sidebar.
 
-The frontend does not contain a generated archive snapshot. To add another
-completed season, add its source-tab/catalogue metadata and a server-side parser
-boundary; do not copy its fixture rows into `src/data` or the current-season
-refresh workflow.
+The frontend does not contain a generated archive snapshot. A season becomes
+completed when `HELPER` moves past it; see "Rolling over to a new season" in
+[docs/fixtures-refresh.md](docs/fixtures-refresh.md). Do not copy its fixture rows
+into `src/data` or the current-season refresh workflow.
 
 ## Score at abandonment for postponed games
 
@@ -71,8 +72,8 @@ a switch — see the 0.8.0 entry in CHANGELOG.md.
 
 **Blocked on:** a season that actually does it, and a way for the sheet to say
 so. When it happens, make it a property of the season rather than a branch in
-`standingsMatches` — the archive catalogue in `archive.ts` and the live
-`SEASON` in `league.ts` are the places that already describe a season's shape.
+`standingsMatches` — the `seasons` list in `league.ts` is the place that already
+describes a season's shape.
 Do not guess it from the fixtures.
 
 ## Team logos
