@@ -22,7 +22,8 @@ Google Sheet (live season tab, named by HELPER)
 scripts/refresh-fixtures.ts              (fetch + parse)
         │  writes
         ▼
-src/data/matches.generated.ts            (committed to main, only if changed)
+src/data/matches.generated.ts
+        │  checked by scripts/validate-fixtures.ts, then committed to main if changed
         │  imported by
         ▼
 src/data/league.ts  →  the rest of the site (fixtures, results, standings)
@@ -245,8 +246,10 @@ runs on GitHub's own servers, no separate hosting needed:
   are best-effort and can be delayed under load
 - **Manual trigger**: also runs on demand from the repo's Actions tab
   ("Run workflow")
-- **What it does**: checks out the repo, runs `npm run refresh-fixtures`, and — only
-  if the generated file actually changed — commits and pushes it to `main`
+- **What it does**: checks out the repo, runs `npm run refresh-fixtures`, then
+  `npm run validate-fixtures`, and — only if the data passes and the generated file
+  actually changed — commits and pushes it to `main`. A row the validator rejects
+  fails this run, so it never lands on `main` and cannot block a code deploy
 
 Publishing is chained off this workflow rather than off its push.
 [`deploy.yml`](../.github/workflows/deploy.yml) listens for this workflow
@@ -374,6 +377,6 @@ special "TBD" styling for them yet. Worth a decision before those rounds arrive.
   to see `flushPendingRefresh` failures — an expired or revoked token shows up as
   an HTTP 401/403 from `dispatchRefreshWorkflow`. Run `testDispatchNow` to confirm
   a fix. Fixtures still update daily meanwhile.
-- **A sheet edit triggered a run that failed `npm test`**: that is the gate working.
+- **A sheet edit triggered a run that failed at "Validate the refreshed data"**: that is the gate working.
   The sheet has a row the validator rejects (bad date, unknown division, malformed
   score). The live site keeps its last good data until the row is fixed.

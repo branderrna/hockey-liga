@@ -35,6 +35,15 @@ jobs:
       - name: Fetch latest fixtures/results from the league sheet
         run: npm run refresh-fixtures
 
+      # Before the commit, not only in deploy.yml after it. A row the validator
+      # rejects used to land on `main` first and fail there, which left `main`
+      # red and blocked every other deploy, code fixes included, until someone
+      # corrected the sheet. Failing here keeps the last good data committed.
+      # Needs no npm ci: the validator uses only Node built-ins and this repo's
+      # own source.
+      - name: Validate the refreshed data
+        run: npm run validate-fixtures
+
       - name: Commit updated data if changed
         run: |
           if git diff --quiet -- src/data/matches.generated.ts; then
