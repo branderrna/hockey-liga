@@ -11,6 +11,33 @@ were wrong. The visitor-facing release notes shown in the site's footer live in
 
 Versions before 0.6.0 were assigned retroactively; see that document for how.
 
+## 0.11.0 — 2026-12-24
+
+**A season switch is a sheet edit, and keeps the season it replaces**
+
+- The docs said a rollover needed no code change. Only the label followed the
+  sheet: the dates, the four ligas, the team list, the page titles and the
+  validator's 31 December were all 2026/2's, and the archive could only be
+  2026/1, so 2026/2's results would have left the site. `league.ts` now lists the
+  seasons with their gids and dates. `HELPER!B1` picks the live one, those before
+  it are completed, and 2027/1 is listed and waiting.
+- The ligas on show come from the live season's fixtures, out of one catalogue of
+  all nine. A season without a hand-kept roster takes its teams from its fixtures;
+  2026/2 keeps its roster, so it reads the same live and completed. A seeded side
+  ("1ST", "Winner of QF1") never becomes a team.
+- A tab with no fixtures is a valid season: the landing page, the liga list and
+  the sidebar say the fixtures are not out. The refresh refuses one whose rows are
+  all unreadable, or a season that had fixtures and lost them. Pointing `HELPER`
+  at a tab of ligas the refresh did not know used to pass validation with 0
+  matches, which would have published an empty site.
+- `HELPER` naming an unlisted season, or one season's name with another's gid,
+  fails the refresh and leaves the site as it was.
+- Completed ligas carry `?season=2026-1`, because a liga can be live and completed
+  at the same path. A link without it goes to the live liga, or redirects to the
+  liga's most recent season.
+- The cards on `/ligas` still counted rows, which 0.10.3 fixed everywhere else:
+  Premier read 50/78 there and 50 of 52 on its own page.
+
 ## 0.10.3 — 2026-12-24
 
 **Games are counted as games, and a bad sheet row stops before `main`**

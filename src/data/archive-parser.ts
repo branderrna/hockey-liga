@@ -1,24 +1,7 @@
 import { parseCsv, parseFixtureRows } from "./fixture-parser.ts";
-import { ARCHIVE_SEASON } from "./archive.ts";
+import { CATEGORY_TO_DIVISION, teamResolverFor, teamsIn } from "./league.ts";
 import type { CompetitionDataset } from "./competition.ts";
-import type { DivisionId, Team } from "./types.ts";
-
-const CATEGORY_TO_DIVISION: Record<string, DivisionId> = {
-  SOCIAL: "social",
-  SUPER: "super",
-  VETERANS: "veterans",
-  "U14 BOYS": "u14-boys",
-  "U14 GIRLS": "u14-girls",
-};
-
-function teamIdFor(divisionId: DivisionId, name: string): string {
-  const slug = name
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-  return `${divisionId}--${slug}`;
-}
+import type { Season } from "./types.ts";
 
 export type ArchiveParse = {
   dataset: CompetitionDataset;
@@ -32,7 +15,7 @@ export type ArchiveParse = {
  * A row this cannot read is dropped and reported rather than thrown, because
  * nothing stands between an edit to that tab and the live site: it is read on
  * request, with no refresh script, no test run and no deploy in between. One
- * mistyped score would otherwise take all five completed ligas down at once.
+ * mistyped score would otherwise take the whole completed season down at once.
  * The rows that survive are still trustworthy — a row is only ever skipped
  * whole, never half-read — so the season renders minus what was unreadable,
  * and the page says how much is missing.
@@ -42,11 +25,11 @@ export type ArchiveParse = {
  * fixture list any more, and rendering an empty season would be a worse lie
  * than failing.
  */
-export function parseArchiveCsv(csv: string): ArchiveParse {
+export function parseArchiveCsv(csv: string, season: Season): ArchiveParse {
   const parsed = parseFixtureRows(parseCsv(csv), {
-    seasonYear: ARCHIVE_SEASON.year,
+    seasonYear: season.year,
     categoryToDivision: CATEGORY_TO_DIVISION,
-    resolveTeamId: teamIdFor,
+    resolveTeamId: teamResolverFor(season),
     rowConflicts: "skip",
   });
 
@@ -55,28 +38,9 @@ export function parseArchiveCsv(csv: string): ArchiveParse {
     ...[...parsed.unresolvedTeams].map((team) => `unmatched team name: ${team}`),
   ];
 
-  const teams = new Map<string, Team>();
-  for (const match of parsed.matches) {
-    for (const [id, name] of [
-      [match.homeId, match.homeName],
-      [match.awayId, match.awayName],
-    ] as const) {
-      if (!id || teams.has(id)) continue;
-      teams.set(id, {
-        id,
-        divisionId: match.divisionId,
-        name,
-        shirt: null,
-        shorts: null,
-        socks: null,
-        unavailable: null,
-      });
-    }
-  }
-
   return {
     dataset: {
-      teams: [...teams.values()],
+      teams: teamsIn(season, parsed.matches),
       matches: parsed.matches.sort(
         (a, b) =>
           a.date.localeCompare(b.date) ||

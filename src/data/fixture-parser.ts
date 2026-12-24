@@ -202,6 +202,34 @@ function slugify(value: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
+/**
+ * A side the sheet has not named yet: "1ST", "Winner of QF1", "TBD". It has no
+ * team behind it, so it must not become one in a table or a team picker.
+ */
+export function isPlaceholderName(name: string): boolean {
+  return /^(?:\d+(?:ST|ND|RD|TH)\b|TB[ACD]\b|(?:QF|SF)\s*\d)|\b(?:WINNERS?|LOSERS?)\b/i.test(
+    name.trim(),
+  );
+}
+
+/**
+ * Why a tab that produced no fixtures should not be published, or null when an
+ * empty season is the truth. A new season's tab is created before its fixtures
+ * are out, so empty is allowed; losing fixtures the site already had, or being
+ * unable to read any of the rows that are there, is a broken tab.
+ */
+export function emptyTabProblem(
+  parsed: Pick<ParsedFixtures, "matches" | "skippedRows">,
+  previousCount: number,
+): string | null {
+  if (parsed.matches.length > 0) return null;
+  if (parsed.skippedRows.length > 0) {
+    return `none of its ${parsed.skippedRows.length} row(s) could be read as a fixture`;
+  }
+  if (previousCount > 0) return `it had ${previousCount} fixtures and now has none`;
+  return null;
+}
+
 function makeFixtureId(
   date: string,
   time: string,
@@ -256,6 +284,9 @@ export function parseFixtureRows(rows: string[][], config: FixtureParserConfig):
     const categoryRaw = valueAt(row, idx.category).toUpperCase();
     // The source tabs contain a repeated header row lower down in the sheet.
     if (categoryRaw === "CATEGORY") continue;
+    // A new tab arrives with its game numbers and pitches filled in and no
+    // games: nothing has been scheduled on such a row, so it is not a bad one.
+    if (!categoryRaw && !valueAt(row, idx.home) && !valueAt(row, idx.away)) continue;
     const divisionId = config.categoryToDivision[categoryRaw];
     if (!divisionId) {
       skippedRows.push(`row ${sheetRow}: unrecognized Category "${valueAt(row, idx.category)}"`);
@@ -306,10 +337,14 @@ export function parseFixtureRows(rows: string[][], config: FixtureParserConfig):
 
     const time = parseTime(valueAt(row, idx.time) || "0000");
     const venue = valueAt(row, idx.venue);
-    const homeId = config.resolveTeamId?.(divisionId, homeName) ?? null;
-    const awayId = config.resolveTeamId?.(divisionId, awayName) ?? null;
-    if (!homeId) unresolvedTeams.add(`${divisionId}::${homeName}`);
-    if (!awayId) unresolvedTeams.add(`${divisionId}::${awayName}`);
+    const resolve = (name: string) => {
+      if (isPlaceholderName(name)) return null;
+      const id = config.resolveTeamId?.(divisionId, name) ?? null;
+      if (!id) unresolvedTeams.add(`${divisionId}::${name}`);
+      return id;
+    };
+    const homeId = resolve(homeName);
+    const awayId = resolve(awayName);
 
     const match: Match = {
       id: makeFixtureId(date, time, venue, homeName, awayName),

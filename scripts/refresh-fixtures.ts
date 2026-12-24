@@ -4,9 +4,15 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { teams, SEASON } from "../src/data/league.ts";
-import { parseCsv, parseFixtureRows } from "../src/data/fixture-parser.ts";
-import type { DivisionId } from "../src/data/types.ts";
+import {
+  CATEGORY_TO_DIVISION,
+  SEASON,
+  matches as previousMatches,
+  seasons,
+  teamResolverFor,
+} from "../src/data/league.ts";
+import { emptyTabProblem, parseCsv, parseFixtureRows } from "../src/data/fixture-parser.ts";
+import type { Season } from "../src/data/types.ts";
 
 const SHEET_ID = "1xD2Yc5dJAlNe82Zps3b3bpT23XGXDl5hlOkGDum3vDA";
 
@@ -32,41 +38,40 @@ async function fetchCsv(gid: string, what: string): Promise<string> {
  * B1, and that tab's gid in C1. The name is the tab's name and the site's
  * season label; the gid is what actually gets fetched, because a tab renamed
  * mid-season keeps its gid while a duplicated tab silently gets a new one.
+ *
+ * The season has to be one league.ts lists, because its dates come from there.
+ * Failing here leaves the site on the season it already has.
  */
-async function fetchSeasonSource(): Promise<{ label: string; gid: string }> {
+async function fetchSeasonSource(): Promise<{ season: Season; gid: string }> {
   const [row] = parseCsv(await fetchCsv(HELPER_GID, "the HELPER tab"));
   const label = row?.[1]?.trim() ?? "";
   const gid = row?.[2]?.trim() ?? "";
   if (!label) throw new Error("HELPER!B1 is empty: it must name the live season's tab");
   if (!/^[0-9]+$/.test(gid))
     throw new Error(`HELPER!C1 must be that tab's numeric gid, got "${gid}"`);
-  return { label, gid };
-}
 
-const CATEGORY_TO_DIVISION: Record<string, DivisionId> = {
-  WOMEN: "women",
-  PREMIER: "premier",
-  "U21 GIRLS": "u21-girls",
-  "U21 BOYS": "u21-boys",
-};
-
-const teamIdByDivisionAndName = new Map<string, string>();
-for (const t of teams)
-  teamIdByDivisionAndName.set(`${t.divisionId}::${t.name.trim().toUpperCase()}`, t.id);
-
-function resolveTeamId(divisionId: DivisionId, name: string): string | null {
-  return teamIdByDivisionAndName.get(`${divisionId}::${name.trim().toUpperCase()}`) ?? null;
+  const season = seasons.find((item) => item.label === label);
+  if (!season) {
+    throw new Error(`HELPER!B1 names "${label}", which src/data/league.ts does not list`);
+  }
+  // Two cells are easy to half-update, and the mix would publish one season's
+  // fixtures under another's name.
+  const owner = seasons.find((item) => item.gid === gid);
+  if (owner && owner !== season) {
+    throw new Error(`HELPER!B1 names "${label}" but C1 is the gid of "${owner.label}"`);
+  }
+  return { season, gid };
 }
 
 async function main() {
-  const season = await fetchSeasonSource();
-  console.log(`Live season: ${season.label} (gid ${season.gid})`);
-  const rows = parseCsv(await fetchCsv(season.gid, `the "${season.label}" tab`));
+  const { season, gid } = await fetchSeasonSource();
+  console.log(`Live season: ${season.label} (gid ${gid})`);
+  const rows = parseCsv(await fetchCsv(gid, `the "${season.label}" tab`));
 
   const { matches, unresolvedTeams, skippedRows } = parseFixtureRows(rows, {
-    seasonYear: SEASON.start.slice(0, 4),
+    seasonYear: season.year,
     categoryToDivision: CATEGORY_TO_DIVISION,
-    resolveTeamId,
+    resolveTeamId: teamResolverFor(season),
   });
 
   matches.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
@@ -84,6 +89,13 @@ async function main() {
         skippedRows.join("\n  "),
     );
   }
+
+  const problem = emptyTabProblem(
+    { matches, skippedRows },
+    season.label === SEASON.label ? previousMatches.length : 0,
+  );
+  if (problem) throw new Error(`Not publishing the "${season.label}" tab: ${problem}`);
+  if (matches.length === 0) console.log(`"${season.label}" has no fixtures yet`);
 
   const outPath = path.join(
     path.dirname(fileURLToPath(import.meta.url)),
@@ -117,7 +129,7 @@ export const fixturesUpdatedAt = "${updatedAt}";
 // The live season, from HELPER!B1. Generated rather than hand-kept so the label
 // on the site follows the sheet through a rollover without a code change.
 // @public because league.ts reads it off the module namespace rather than as a
-// named import, which knip cannot follow. See the comment on SEASON there.
+// named import, which knip cannot follow. See the comment on liveLabel there.
 /** @public */
 export const seasonLabel = "${season.label}";
 

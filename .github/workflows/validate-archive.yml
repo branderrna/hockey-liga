@@ -1,12 +1,12 @@
-# Watches the completed-season Sheet tab, which reaches the site without a
-# build. An edit to "2026/1" is read live by the server on the next request:
+# Watches the completed-season Sheet tabs, which reach the site without a
+# build. An edit to one is read live by the server on the next request:
 # no refresh script runs, no test runs, nothing is committed and nothing is
 # deployed, so every other gate in this repository is bypassed. The site is
 # built to survive a bad row — it drops what it cannot read and says so on the
 # page — but surviving is not the same as anyone knowing. This is the half
 # that tells you: a failure here is a red run and GitHub's own failure email.
 #
-# Weekly rather than daily because the tab is a finished season that should not
+# Weekly rather than daily because a tab here is a finished season that should not
 # be changing. A run is cheap; the point is that a silent break has a ceiling
 # of a week rather than forever.
 name: Validate completed-season Sheet
@@ -34,5 +34,5 @@ jobs:
 
       # No npm ci: the validator uses only Node built-ins and this repo's own
       # source, the same reason refresh-fixtures.yml installs nothing.
-      - name: Check every row of the completed-season tab still reads
+      - name: Check every row of the completed-season tabs still reads
         run: npm run validate-archive-fixtures

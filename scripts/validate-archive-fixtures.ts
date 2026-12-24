@@ -1,13 +1,12 @@
 import assert from "node:assert/strict";
 
 import { parseArchiveCsv } from "../src/data/archive-parser.ts";
-import { ARCHIVE_SEASON } from "../src/data/archive.ts";
-import { bracketsOf, isKnockoutRound, standingsFor } from "../src/data/competition.ts";
-import type { ArchiveDivisionId } from "../src/data/archive.ts";
+import { bracketsOf, isKnockoutRound, isPlayed } from "../src/data/competition.ts";
+import { completedSeasons } from "../src/data/league.ts";
+import type { CompetitionDataset } from "../src/data/competition.ts";
+import type { DivisionId, Season } from "../src/data/types.ts";
 
 const SHEET_ID = "1xD2Yc5dJAlNe82Zps3b3bpT23XGXDl5hlOkGDum3vDA";
-const GID = "896089478"; // immutable "2026/1" tab
-const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${GID}`;
 
 const expectedDivisionCounts = {
   super: 85,
@@ -26,7 +25,7 @@ const expectedDivisionCounts = {
  * are load-bearing: they are what puts the semi-finals of a 5th-8th bracket
  * under the semi-finals of the championship instead of under its first round.
  */
-const expectedBrackets: Partial<Record<ArchiveDivisionId, [string, number[]][]>> = {
+const expectedBrackets: Partial<Record<DivisionId, [string, number[]][]>> = {
   social: [
     ["Championship", [3, 4, 2, 1]],
     ["5th–8th place", [0, 0, 2, 1]],
@@ -59,18 +58,42 @@ const expectedShootouts = [
   },
 ];
 
-async function main() {
-  const response = await fetch(CSV_URL);
+/** What has to hold for every completed season the site reads. */
+async function loadCompletedSeason(season: Season): Promise<CompetitionDataset> {
+  const response = await fetch(
+    `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${season.gid}`,
+  );
   if (!response.ok) {
-    throw new Error(`Failed to fetch ${ARCHIVE_SEASON.label} sheet: ${response.status}`);
+    throw new Error(`Failed to fetch ${season.label} sheet: ${response.status}`);
   }
 
   // The site drops a row it cannot read and says so on the page. This check is
   // the other half of that: it fails on the same rows, so a broken edit to the
   // Sheet is reported here instead of only being visible to whoever opens it.
-  const { dataset, issues } = parseArchiveCsv(await response.text());
-  assert.deepEqual(issues, [], "rows in the archive Sheet could not be read");
-  const { matches, teams } = dataset;
+  const { dataset, issues } = parseArchiveCsv(await response.text(), season);
+  assert.deepEqual(issues, [], `rows in the ${season.label} Sheet could not be read`);
+
+  // The menus list these without opening the tab, so a liga missing from either
+  // side is a link to an empty page or a page with no link.
+  assert.deepEqual(
+    [...new Set(dataset.matches.map((match) => match.divisionId))].sort(),
+    [...season.ligas].sort(),
+    `${season.label} ligas do not match its Sheet`,
+  );
+  for (const match of dataset.matches) {
+    assert.ok(
+      match.date >= season.start && match.date <= season.end,
+      `match outside ${season.label}: ${match.id}`,
+    );
+    if (!isPlayed(match)) continue;
+    assert.ok(match.homeId && match.awayId, `played match is missing a team: ${match.id}`);
+  }
+  return dataset;
+}
+
+/** The finished 2026/1 season, whose exact shape is known. */
+function checkSeason2026_1({ matches, teams }: CompetitionDataset) {
+  const dataset = { matches, teams };
   assert.equal(matches.length, 322);
   assert.equal(teams.length, 43);
 
@@ -124,9 +147,17 @@ async function main() {
     "2026/1 source shootout records changed; inspect the Sheet before updating this contract",
   );
 
-  console.log(
-    `Validated ${ARCHIVE_SEASON.label} Sheet source: every row readable, ${matches.length} matches, ${teams.length} teams, 2 shootout results, 3 play-ins, the carried-forward table and every bracket shape.`,
-  );
+  console.log("2026/1 contract holds: 2 shootout results, 3 play-ins and every bracket shape.");
+}
+
+async function main() {
+  for (const season of completedSeasons) {
+    const dataset = await loadCompletedSeason(season);
+    console.log(
+      `Validated ${season.label} Sheet source: every row readable, ${dataset.matches.length} matches, ${dataset.teams.length} teams.`,
+    );
+    if (season.label === "2026/1") checkSeason2026_1(dataset);
+  }
 }
 
 main().catch((error) => {

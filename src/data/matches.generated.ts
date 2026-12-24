@@ -10,7 +10,7 @@ export const fixturesUpdatedAt = "2026-12-23T23:39:27.381Z";
 // The live season, from HELPER!B1. Generated rather than hand-kept so the label
 // on the site follows the sheet through a rollover without a code change.
 // @public because league.ts reads it off the module namespace rather than as a
-// named import, which knip cannot follow. See the comment on SEASON there.
+// named import, which knip cannot follow. See the comment on liveLabel there.
 /** @public */
 export const seasonLabel = "2026/2";
 

@@ -9,7 +9,7 @@ import {
 } from "react";
 import { ChevronRight, CornerUpLeft, Info, Menu, Smartphone, X } from "lucide-react";
 import { SEASON, activeLigas, fixturesUpdatedAt } from "@/data/league";
-import { archivedLigas } from "@/data/archive";
+import { completedLigas } from "@/data/archive";
 import { CURRENT_VERSION, releases } from "@/data/versions";
 import { ViewingAs } from "@/components/my-team-picker";
 import logo from "@/assets/liga-logo.jpg";
@@ -44,23 +44,36 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           key={liga.slug}
           to="/liga/$slug"
           params={{ slug: liga.slug }}
+          // A completed season can have run the same liga at the same path, so
+          // this one is only current when the URL names no season.
+          search={{ season: undefined }}
+          activeOptions={{ explicitUndefined: true }}
           className={navLinkClass}
           onClick={onNavigate}
         >
           <span className="flex-1 truncate">{liga.short}</span>
         </Link>
       ))}
+      {activeLigas.length === 0 ? (
+        <p className="px-3 py-2 text-sm text-muted-foreground">
+          {SEASON.year} fixtures aren&rsquo;t out yet.
+        </p>
+      ) : null}
 
       <SectionLabel>Completed ligas</SectionLabel>
-      {archivedLigas.map((liga) => (
+      {completedLigas.map((liga) => (
         <Link
-          key={liga.slug}
+          key={`${liga.season.slug}-${liga.slug}`}
           to="/liga/$slug"
           params={{ slug: liga.slug }}
+          search={{ season: liga.season.slug }}
           className={navLinkClass}
           onClick={onNavigate}
         >
           <span className="flex-1 truncate">{liga.short}</span>
+          {liga.season.year !== SEASON.year ? (
+            <span className="meta-mono shrink-0">{liga.season.year}</span>
+          ) : null}
         </Link>
       ))}
 
@@ -231,7 +244,9 @@ function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-hairline px-5 py-5 sm:px-8">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-end gap-x-4 gap-y-1">
-        <p className="meta-mono">Results updated {fmtUpdated(fixturesUpdatedAt)}</p>
+        {activeLigas.length > 0 ? (
+          <p className="meta-mono">Results updated {fmtUpdated(fixturesUpdatedAt)}</p>
+        ) : null}
         <VersionHistory />
       </div>
     </footer>
@@ -271,9 +286,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Menu className="size-5" />
           </button>
         </div>
-        <div className="border-t border-hairline px-3 py-2">
-          <ViewingAs />
-        </div>
+        {activeLigas.length > 0 ? (
+          <div className="border-t border-hairline px-3 py-2">
+            <ViewingAs />
+          </div>
+        ) : null}
       </header>
 
       {open ? (
@@ -305,9 +322,11 @@ export function AppShell({ children }: { children: ReactNode }) {
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="sticky top-0 z-30 hidden border-b border-hairline bg-background/90 px-8 py-2.5 backdrop-blur lg:flex lg:justify-end">
-          <ViewingAs />
-        </div>
+        {activeLigas.length > 0 ? (
+          <div className="sticky top-0 z-30 hidden border-b border-hairline bg-background/90 px-8 py-2.5 backdrop-blur lg:flex lg:justify-end">
+            <ViewingAs />
+          </div>
+        ) : null}
         {/*
          * Pages centre their own <main> with `mx-auto`, and a flex item with
          * auto cross-axis margins does not stretch — it would size to

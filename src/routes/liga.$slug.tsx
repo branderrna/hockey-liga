@@ -1,35 +1,69 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { AppShell } from "@/components/site";
 import { CompetitionPage, type CompetitionView } from "@/components/competition-page";
 import { InlineSelect } from "@/components/my-team-picker";
 import { getArchivedDataset } from "@/data/archive-loader";
-import { ARCHIVE_SEASON, archivedLigaBySlug } from "@/data/archive";
+import { completedLiga, type CompletedLiga } from "@/data/archive";
 import { teamsOf as datasetTeamsOf, type CompetitionDataset } from "@/data/competition";
 import { useMyTeam } from "@/lib/my-team";
-import { SEASON, ligaBySlug, matches, teams, teamsOf } from "@/data/league";
+import { SEASON, activeLigas, matches, teams, teamsOf } from "@/data/league";
 
 const OPTIONAL_VIEWS: CompetitionView[] = ["table", "my-team"];
+
+/**
+ * The liga a URL means. The same liga can be running now and have been run
+ * before, at the same path, so `?season=2026-1` picks a completed one and no
+ * season means the live one.
+ */
+const liveLiga = (slug: string, season: string | undefined) =>
+  !season || season === SEASON.slug ? activeLigas.find((liga) => liga.slug === slug) : undefined;
 
 export const Route = createFileRoute("/liga/$slug")({
   // Schedule is the default view, so it stays out of the URL entirely.
   validateSearch: (search: {
     view?: unknown;
     team?: unknown;
+    season?: unknown;
   }): {
     view?: CompetitionView;
     team?: string;
+    season?: string | undefined;
   } => {
     const view = OPTIONAL_VIEWS.find((item) => item === search.view);
     const team = typeof search.team === "string" && search.team ? search.team : undefined;
-    return { ...(view ? { view } : {}), ...(team ? { team } : {}) };
+    const season = typeof search.season === "string" && search.season ? search.season : undefined;
+    return {
+      ...(view ? { view } : {}),
+      ...(team ? { team } : {}),
+      ...(season ? { season } : {}),
+    };
   },
-  beforeLoad: ({ params }) => {
-    if (!ligaBySlug(params.slug) && !archivedLigaBySlug(params.slug)) throw notFound();
+  beforeLoad: ({ params, search }) => {
+    if (liveLiga(params.slug, search.season)) return;
+    const completed = completedLiga(params.slug, search.season);
+    if (!completed) throw notFound();
+    // A link from when this liga was live, or from before seasons were in the
+    // URL: send it to the season it means, so it keeps meaning that one.
+    if (!search.season) {
+      throw redirect({
+        to: "/liga/$slug",
+        params,
+        search: { ...search, season: completed.season.slug },
+        replace: true,
+      });
+    }
   },
-  loader: ({ params }) => (archivedLigaBySlug(params.slug) ? getArchivedDataset() : null),
-  head: ({ params }) => {
-    const liga = ligaBySlug(params.slug) ?? archivedLigaBySlug(params.slug);
-    const seasonLabel = archivedLigaBySlug(params.slug) ? ARCHIVE_SEASON.year : SEASON.label;
+  loaderDeps: ({ search }) => ({ season: search.season }),
+  loader: ({ params, deps }) => {
+    if (liveLiga(params.slug, deps.season)) return null;
+    const completed = completedLiga(params.slug, deps.season);
+    return completed ? getArchivedDataset({ data: completed.season.slug }) : null;
+  },
+  head: ({ params, match }) => {
+    const live = liveLiga(params.slug, match.search.season);
+    const completed = live ? undefined : completedLiga(params.slug, match.search.season);
+    const liga = live ?? completed;
+    const seasonLabel = completed?.season.year ?? SEASON.year;
     const title = liga ? `${liga.name} — Hockey Liga ${seasonLabel}` : `Hockey Liga ${seasonLabel}`;
     const description = liga
       ? `Schedule, scores and league table for the ${liga.name} in the ${seasonLabel} Hockey Liga season.`
@@ -54,13 +88,15 @@ function LigaPage() {
   const archiveParse = Route.useLoaderData();
   const navigate = Route.useNavigate();
   const { teamId: currentTeamId } = useMyTeam();
-  const archiveLiga = archivedLigaBySlug(slug);
-  const currentLiga = ligaBySlug(slug);
+  const currentLiga = liveLiga(slug, search.season);
+  const archiveLiga = currentLiga ? undefined : completedLiga(slug, search.season);
 
   if (archiveLiga) {
+    const season = archiveLiga.season.slug;
     if (!archiveParse) return <ArchiveLoadError />;
     return (
       <ArchivedLigaPage
+        key={season}
         dataset={archiveParse.dataset}
         issues={archiveParse.issues}
         teamId={search.team ?? null}
@@ -69,6 +105,7 @@ function LigaPage() {
         onTeamChange={(teamId) =>
           navigate({
             search: {
+              season,
               ...(search.view ? { view: search.view } : {}),
               ...(teamId ? { team: teamId } : {}),
             },
@@ -78,6 +115,7 @@ function LigaPage() {
         onViewChange={(next) =>
           navigate({
             search: {
+              season,
               ...(next === "schedule" ? {} : { view: next }),
               ...(search.team ? { team: search.team } : {}),
             },
@@ -96,7 +134,7 @@ function LigaPage() {
 
   return (
     <CompetitionPage
-      seasonLabel={`Season ${SEASON.label}`}
+      seasonLabel={`Season ${SEASON.year}`}
       liga={currentLiga}
       dataset={{ teams, matches }}
       teamId={myTeam}
@@ -121,7 +159,7 @@ function ArchivedLigaPage({
   issues: string[];
   teamId: string | null;
   view?: CompetitionView;
-  liga: NonNullable<ReturnType<typeof archivedLigaBySlug>>;
+  liga: CompletedLiga;
   onTeamChange: (teamId: string) => void;
   onViewChange: (view: CompetitionView) => void;
 }) {
@@ -130,7 +168,7 @@ function ArchivedLigaPage({
 
   return (
     <CompetitionPage
-      seasonLabel="Season 2026"
+      seasonLabel={`Season ${liga.season.year}`}
       liga={liga}
       dataset={dataset}
       sourceIssues={issues}

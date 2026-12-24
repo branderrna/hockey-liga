@@ -12,6 +12,7 @@ import { type ReactNode } from "react";
 
 import { MyTeamProvider } from "@/components/my-team-picker";
 import { PullToRefresh } from "@/components/pull-to-refresh";
+import { SEASON } from "@/data/league";
 
 import appCss from "../styles.css?url";
 
@@ -80,16 +81,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "viewport",
         content: "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no",
       },
-      { title: "Hockey Liga 2026" },
+      { title: SEASON.name },
       {
         name: "description",
-        content:
-          "Schedule, league tables and results for the three concurrent 2026 Hockey Ligas: Women’s, Premier and Youth U21.",
+        content: `Schedules, league tables and results for the ${SEASON.year} Hockey Liga season, played across Singapore.`,
       },
-      { property: "og:title", content: "Hockey Liga 2026 — Women’s, Premier & Youth U21" },
+      { property: "og:title", content: SEASON.name },
       {
         property: "og:description",
-        content: "Fixtures, standings and final scores across all three 2026 hockey ligas.",
+        content: `Fixtures, standings and final scores across every ${SEASON.year} hockey liga.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

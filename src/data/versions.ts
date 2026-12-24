@@ -22,6 +22,16 @@ type Release = {
  * cannot disagree with the newest entry in the history behind it.
  */
 const CURRENT: Release = {
+  version: "0.11.0",
+  date: "2026-12-24",
+  notes: [
+    "When a new season starts, the one before it now moves to the completed ligas instead of leaving the site.",
+    "Between seasons, the site says the new fixtures are not out yet rather than showing empty pages.",
+    "The list of all ligas counts a postponed game and its replay as one game, matching each liga's own page.",
+  ],
+};
+
+const PREVIOUS: Release = {
   version: "0.10.3",
   date: "2026-12-24",
   notes: [
@@ -30,7 +40,7 @@ const CURRENT: Release = {
   ],
 };
 
-const PREVIOUS: Release = {
+const OLDER_0_10_2: Release = {
   version: "0.10.2",
   date: "2026-11-22",
   notes: [
@@ -94,6 +104,7 @@ export const CURRENT_VERSION = CURRENT.version;
 export const releases: Release[] = [
   CURRENT,
   PREVIOUS,
+  OLDER_0_10_2,
   OLDER_0_10_1,
   OLDER_0_10_0,
   OLDER_0_9_1,

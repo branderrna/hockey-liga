@@ -1,7 +1,7 @@
 {
-  "name": "Hockey Liga 2026",
+  "name": "Hockey Liga",
   "short_name": "Hockey Liga",
-  "description": "Schedules, league tables and results for the 2026 Hockey Ligas.",
+  "description": "Schedules, league tables and results for the Hockey Ligas.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

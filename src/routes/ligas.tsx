@@ -1,22 +1,24 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { LandingShell } from "@/components/site";
-import { SEASON, activeLigas, matchesOf, playedOf, teamsOf, type ActiveLiga } from "@/data/league";
-import { ARCHIVE_SEASON, archivedLigas } from "@/data/archive";
+import { SEASON, activeLigas, matchesOf, teamsOf } from "@/data/league";
+import { completedLigas } from "@/data/archive";
+import { gameCountOf } from "@/data/competition";
+import type { Liga } from "@/data/types";
 
 export const Route = createFileRoute("/ligas")({
   head: () => ({
     meta: [
-      { title: "All Ligas — Hockey Liga 2026" },
+      { title: `All Ligas — ${SEASON.name}` },
       {
         name: "description",
         content:
-          "Pick a liga to see its weekend schedule and league table: Women's, Premier and Youth U21 Girls and Boys, played across Singapore from August to November 2026.",
+          "Pick a liga to see its weekend schedule, scores and league table, played across Singapore.",
       },
-      { property: "og:title", content: "All Ligas — Hockey Liga 2026" },
+      { property: "og:title", content: `All Ligas — ${SEASON.name}` },
       {
         property: "og:description",
-        content: "Weekend schedules and standings across every 2026 Hockey Liga.",
+        content: `Weekend schedules and standings across every ${SEASON.year} Hockey Liga.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -25,9 +27,8 @@ export const Route = createFileRoute("/ligas")({
   component: AllLigasPage,
 });
 
-function LigaCard({ liga, index }: { liga: ActiveLiga; index: number }) {
-  const games = matchesOf(liga.divisionId).length;
-  const played = playedOf(liga.divisionId).length;
+function LigaCard({ liga, index }: { liga: Liga; index: number }) {
+  const games = gameCountOf(matchesOf(liga.divisionId));
   const teams = teamsOf(liga.divisionId).length;
 
   return (
@@ -52,7 +53,7 @@ function LigaCard({ liga, index }: { liga: ActiveLiga; index: number }) {
           <div>
             <dt className="opacity-70">Games</dt>
             <dd className="mt-0.5 text-sm text-foreground tabular-nums">
-              {played}/{games}
+              {games.played}/{games.total}
             </dd>
           </div>
         </dl>
@@ -77,26 +78,34 @@ function AllLigasPage() {
           Pick a liga for its weekend schedule, scores and league table.
         </p>
 
-        <div className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2">
-          {activeLigas.map((liga, i) => (
-            <LigaCard key={liga.slug} liga={liga} index={i} />
-          ))}
-        </div>
+        {activeLigas.length > 0 ? (
+          <div className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2">
+            {activeLigas.map((liga, i) => (
+              <LigaCard key={liga.slug} liga={liga} index={i} />
+            ))}
+          </div>
+        ) : (
+          <p className="surface mt-10 p-5 text-sm text-muted-foreground sm:mt-14 sm:p-6">
+            {SEASON.year} fixtures aren&rsquo;t out yet. They&rsquo;ll appear here once
+            they&rsquo;re published.
+          </p>
+        )}
 
         <section className="mt-14">
           <p className="label-eyebrow">Completed ligas</p>
           <div className="mt-4 grid gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-2">
-            {archivedLigas.map((liga) => (
+            {completedLigas.map((liga) => (
               <Link
-                key={liga.slug}
+                key={`${liga.season.slug}-${liga.slug}`}
                 to="/liga/$slug"
                 params={{ slug: liga.slug }}
+                search={{ season: liga.season.slug }}
                 className="group flex items-center justify-between gap-3 bg-card px-4 py-3 transition-colors hover:bg-secondary"
               >
                 <span className="truncate text-sm text-muted-foreground transition-colors group-hover:text-foreground">
                   {liga.name}
                 </span>
-                <span className="meta-mono shrink-0">{ARCHIVE_SEASON.year}</span>
+                <span className="meta-mono shrink-0">{liga.season.year}</span>
               </Link>
             ))}
           </div>

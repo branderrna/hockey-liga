@@ -17,17 +17,23 @@ export type Liga = {
   /** Sidebar and card label. */
   short: string;
   group: "Open" | "Youth";
-  status: "active";
   divisionId: DivisionId;
 };
 
-export type ActiveLiga = Liga;
-
-export type League = {
-  id: string;
-  name: string;
-  short: string;
-  divisions: { id: DivisionId; name: string; short: string }[];
+export type Season = {
+  /** The tab's name, exactly as HELPER!B1 gives it: "2026/2". */
+  label: string;
+  /** The label in a form a URL can carry: "2026-2". */
+  slug: string;
+  /** What a visitor sees. Both of a year's seasons are that year to them. */
+  year: string;
+  /** The tab's gid, which is what gets fetched. */
+  gid: string;
+  /** First and last dates a fixture may have, YYYY-MM-DD. */
+  start: string;
+  end: string;
+  /** The ligas it ran, which the menus list once the season is completed. */
+  ligas: DivisionId[];
 };
 
 export type Team = {
