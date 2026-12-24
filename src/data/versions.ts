@@ -25,7 +25,8 @@ const CURRENT: Release = {
   version: "0.11.0",
   date: "2026-12-24",
   notes: [
-    "When a new season starts, the one before it now moves to the completed ligas instead of leaving the site.",
+    "The menu lists ligas by year, with arrows to move between years and a tag on the ones that are completed.",
+    "When a new season starts, the one before it now stays on the site, marked as completed.",
     "Between seasons, the site says the new fixtures are not out yet rather than showing empty pages.",
     "The list of all ligas counts a postponed game and its replay as one game, matching each liga's own page.",
   ],

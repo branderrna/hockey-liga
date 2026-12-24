@@ -9,8 +9,8 @@ and what to change when the block clears.
 Super, Veterans, Social, Youth U14 Boys and Youth U14 Girls are completed ligas.
 Their immutable fixtures and teams remain in the `2026/1` Google Sheet tab and are
 loaded server-side when a completed liga is opened. They use the same `/liga/<slug>`
-routes as ongoing ligas, with `?season=2026-1`, and appear under `COMPLETED LIGAS`
-in the sidebar.
+routes as ongoing ligas, with `?season=2026-1`, and are tagged `completed` under
+2026 in the sidebar.
 
 The frontend does not contain a generated archive snapshot. A season becomes
 completed when `HELPER` moves past it; see "Rolling over to a new season" in

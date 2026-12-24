@@ -35,6 +35,11 @@ Versions before 0.6.0 were assigned retroactively; see that document for how.
 - Completed ligas carry `?season=2026-1`, because a liga can be live and completed
   at the same path. A link without it goes to the live liga, or redirects to the
   liga's most recent season.
+- The sidebar lists one year at a time instead of "Ongoing" and "Completed"
+  groups, which would have run to 18 links by the end of 2027. A year holds both of
+  its seasons: live ligas first, then completed ones with a tag. It opens on the
+  year of the liga on screen, and the arrows are disabled where there is no other
+  year, which until the switch is both of them.
 - The cards on `/ligas` still counted rows, which 0.10.3 fixed everywhere else:
   Premier read 50/78 there and 50 of 52 on its own page.
 
