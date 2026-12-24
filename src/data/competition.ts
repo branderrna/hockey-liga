@@ -33,12 +33,33 @@ function playedOf(dataset: CompetitionDataset, divisionId: DivisionId): Match[] 
 }
 
 /**
- * Fixtures moved to this date from an earlier, postponed one. The sheet's
- * wording varies ("shifted from", "shiftef from", "shiftefd from"), so match
- * the stem rather than the exact phrase — and do not catch "changed from".
+ * How many games a liga's (or one team's) fixtures amount to. Counted by game
+ * number, not by row: a postponed game keeps its row and gets another, under
+ * the same number, for the date it is replayed. Counting rows put Premier at
+ * "50 of 78" in a season of 52 games. `postponed` is the games still waiting
+ * to be played, so one that has since been replayed is no longer in it.
+ */
+export function gameCountOf(matches: Match[]): {
+  played: number;
+  postponed: number;
+  total: number;
+} {
+  const numbersOf = (rows: Match[]) => new Set(rows.map((match) => match.no)).size;
+  const total = numbersOf(matches);
+  return {
+    played: numbersOf(matches.filter(isPlayed)),
+    postponed: total - numbersOf(matches.filter((match) => !match.postponed)),
+    total,
+  };
+}
+
+/**
+ * Fixtures moved to this date from another one. `Moved from <date>` is the
+ * wording docs/notes-grammar.md fixes for the replacement row; `Moved to` marks
+ * the row it left, and `Time changed from` is the same date, so neither counts.
  */
 export function isReplayed(match: Match): boolean {
-  return !!match.note && /shift\w*\s+from\b/i.test(match.note);
+  return !!match.note && /\bmoved from\b/i.test(match.note);
 }
 
 const DAY_MS = 86_400_000;
