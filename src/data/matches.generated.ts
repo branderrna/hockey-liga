@@ -5,7 +5,7 @@ import type { Match } from "./types.ts";
 // When the fixtures below last CHANGED — not when the sheet was last checked.
 // See the stamp logic in scripts/refresh-fixtures.ts for why the distinction
 // matters.
-export const fixturesUpdatedAt = "2026-12-25T16:39:54.421Z";
+export const fixturesUpdatedAt = "2026-12-25T16:46:41.623Z";
 
 // The live season, from HELPER!B1. Generated rather than hand-kept so the label
 // on the site follows the sheet through a rollover without a code change.
@@ -5031,6 +5031,23 @@ export const matches: Match[] = [
     "round": "2"
   },
   {
+    "id": "m-2026-12-03-1800-ccab-jansenites-crescent-fire-horse",
+    "no": 138,
+    "divisionId": "u21-girls",
+    "date": "2026-12-03",
+    "time": "18:00",
+    "venue": "CCAB",
+    "homeId": "u21-girls--jansenites",
+    "awayId": "u21-girls--crescent-fire-horse",
+    "homeName": "JANSENITES",
+    "awayName": "CRESCENT FIRE HORSE",
+    "homeGoals": 5,
+    "awayGoals": 0,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
     "id": "m-2026-12-05-1630-delta-jansenites-theresian-fielders",
     "no": 190,
     "divisionId": "women",
@@ -5246,6 +5263,23 @@ export const matches: Match[] = [
     "homeName": "THERESIAN FIELDERS",
     "awayName": "OLDHAM",
     "homeGoals": 5,
+    "awayGoals": 0,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-12-12-1900-delta-jansenites-scc",
+    "no": 93,
+    "divisionId": "u21-girls",
+    "date": "2026-12-12",
+    "time": "19:00",
+    "venue": "DELTA",
+    "homeId": "u21-girls--jansenites",
+    "awayId": "u21-girls--scc",
+    "homeName": "JANSENITES",
+    "awayName": "SCC",
+    "homeGoals": 0,
     "awayGoals": 0,
     "postponed": false,
     "note": null,
