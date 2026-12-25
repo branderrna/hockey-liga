@@ -5,7 +5,7 @@ import type { Match } from "./types.ts";
 // When the fixtures below last CHANGED — not when the sheet was last checked.
 // See the stamp logic in scripts/refresh-fixtures.ts for why the distinction
 // matters.
-export const fixturesUpdatedAt = "2026-12-25T16:46:41.623Z";
+export const fixturesUpdatedAt = "2026-12-25T17:46:24.370Z";
 
 // The live season, from HELPER!B1. Generated rather than hand-kept so the label
 // on the site follows the sheet through a rollover without a code change.
@@ -3586,6 +3586,23 @@ export const matches: Match[] = [
     "round": "1"
   },
   {
+    "id": "m-2026-11-01-1900-ccab-jansenites-balestier-lions",
+    "no": 148,
+    "divisionId": "premier",
+    "date": "2026-11-01",
+    "time": "19:00",
+    "venue": "CCAB",
+    "homeId": "premier--jansenites",
+    "awayId": "premier--balestier-lions",
+    "homeName": "JANSENITES",
+    "awayName": "BALESTIER LIONS",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "postponed": false,
+    "note": null,
+    "round": "2"
+  },
+  {
     "id": "m-2026-11-01-1900-delta-3rd-5th",
     "no": 186,
     "divisionId": "premier",
@@ -3943,19 +3960,19 @@ export const matches: Match[] = [
     "round": "1"
   },
   {
-    "id": "m-2026-11-14-1900-ccab-8th-9th",
-    "no": 191,
+    "id": "m-2026-11-14-1900-ccab-jansenites-sg-masters",
+    "no": 177,
     "divisionId": "premier",
     "date": "2026-11-14",
     "time": "19:00",
     "venue": "CCAB",
-    "homeId": null,
-    "awayId": null,
-    "homeName": "8TH",
-    "awayName": "9TH",
-    "homeGoals": null,
-    "awayGoals": null,
-    "postponed": true,
+    "homeId": "premier--jansenites",
+    "awayId": "premier--sg-masters",
+    "homeName": "JANSENITES",
+    "awayName": "SG MASTERS",
+    "homeGoals": 2,
+    "awayGoals": 4,
+    "postponed": false,
     "note": "8th vs 9th",
     "round": "2"
   },
