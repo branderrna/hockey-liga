@@ -5,7 +5,7 @@ import type { Match } from "./types.ts";
 // When the fixtures below last CHANGED — not when the sheet was last checked.
 // See the stamp logic in scripts/refresh-fixtures.ts for why the distinction
 // matters.
-export const fixturesUpdatedAt = "2026-12-25T16:36:25.030Z";
+export const fixturesUpdatedAt = "2026-12-25T16:39:54.421Z";
 
 // The live season, from HELPER!B1. Generated rather than hand-kept so the label
 // on the site follows the sheet through a rollover without a code change.
@@ -4538,6 +4538,23 @@ export const matches: Match[] = [
     "round": "1"
   },
   {
+    "id": "m-2026-11-24-1800-ccab-aha-dc-crescent-fire-horse",
+    "no": 54,
+    "divisionId": "u21-girls",
+    "date": "2026-11-24",
+    "time": "18:00",
+    "venue": "CCAB",
+    "homeId": "u21-girls--aha-dc",
+    "awayId": "u21-girls--crescent-fire-horse",
+    "homeName": "AHA DC",
+    "awayName": "CRESCENT FIRE HORSE",
+    "homeGoals": 5,
+    "awayGoals": 0,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
     "id": "m-2026-11-25-1900-delta-hollandse-tornados",
     "no": 154,
     "divisionId": "women",
@@ -4587,6 +4604,40 @@ export const matches: Match[] = [
     "postponed": false,
     "note": null,
     "round": "2"
+  },
+  {
+    "id": "m-2026-11-26-1800-ccab-crescent-fire-horse-aha-dc",
+    "no": 109,
+    "divisionId": "u21-girls",
+    "date": "2026-11-26",
+    "time": "18:00",
+    "venue": "CCAB",
+    "homeId": "u21-girls--crescent-fire-horse",
+    "awayId": "u21-girls--aha-dc",
+    "homeName": "CRESCENT FIRE HORSE",
+    "awayName": "AHA DC",
+    "homeGoals": 0,
+    "awayGoals": 5,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-11-26-1900-ccab-uwcsea-dover-scc",
+    "no": 110,
+    "divisionId": "u21-girls",
+    "date": "2026-11-26",
+    "time": "19:00",
+    "venue": "CCAB",
+    "homeId": "u21-girls--uwcsea-dover",
+    "awayId": "u21-girls--scc",
+    "homeName": "UWCSEA DOVER",
+    "awayName": "SCC",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "postponed": false,
+    "note": null,
+    "round": "1"
   },
   {
     "id": "m-2026-11-26-2000-delta-sg-masters-scc",
@@ -4944,6 +4995,23 @@ export const matches: Match[] = [
     "postponed": false,
     "note": null,
     "round": "2"
+  },
+  {
+    "id": "m-2026-12-01-1800-ccab-crescent-fire-horse-uwcsea-dover",
+    "no": 144,
+    "divisionId": "u21-girls",
+    "date": "2026-12-01",
+    "time": "18:00",
+    "venue": "CCAB",
+    "homeId": "u21-girls--crescent-fire-horse",
+    "awayId": "u21-girls--uwcsea-dover",
+    "homeName": "CRESCENT FIRE HORSE",
+    "awayName": "UWCSEA DOVER",
+    "homeGoals": 0,
+    "awayGoals": 5,
+    "postponed": false,
+    "note": null,
+    "round": "1"
   },
   {
     "id": "m-2026-12-02-1900-delta-hollandse-team-h-i",
