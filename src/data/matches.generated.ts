@@ -5,7 +5,7 @@ import type { Match } from "./types.ts";
 // When the fixtures below last CHANGED — not when the sheet was last checked.
 // See the stamp logic in scripts/refresh-fixtures.ts for why the distinction
 // matters.
-export const fixturesUpdatedAt = "2026-12-23T23:39:27.381Z";
+export const fixturesUpdatedAt = "2026-12-25T10:56:23.374Z";
 
 // The live season, from HELPER!B1. Generated rather than hand-kept so the label
 // on the site follows the sheet through a rollover without a code change.
@@ -4369,7 +4369,7 @@ export const matches: Match[] = [
   },
   {
     "id": "m-2026-11-21-2000-delta-singapore-polytechnic-lch-young-boys",
-    "no": 181,
+    "no": 95,
     "divisionId": "u21-boys",
     "date": "2026-11-21",
     "time": "20:00",
@@ -5009,23 +5009,6 @@ export const matches: Match[] = [
     "awayName": "HYPERNOVAS",
     "homeGoals": 4,
     "awayGoals": 0,
-    "postponed": false,
-    "note": null,
-    "round": "1"
-  },
-  {
-    "id": "m-2026-12-06-1700-ccab-crescent-fire-horse-republic-polytechnic",
-    "no": 117,
-    "divisionId": "u21-girls",
-    "date": "2026-12-06",
-    "time": "17:00",
-    "venue": "CCAB",
-    "homeId": "u21-girls--crescent-fire-horse",
-    "awayId": "u21-girls--republic-polytechnic",
-    "homeName": "CRESCENT FIRE HORSE",
-    "awayName": "REPUBLIC POLYTECHNIC",
-    "homeGoals": 0,
-    "awayGoals": 5,
     "postponed": false,
     "note": null,
     "round": "1"
