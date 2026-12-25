@@ -5,7 +5,7 @@ import type { Match } from "./types.ts";
 // When the fixtures below last CHANGED — not when the sheet was last checked.
 // See the stamp logic in scripts/refresh-fixtures.ts for why the distinction
 // matters.
-export const fixturesUpdatedAt = "2026-12-25T10:56:23.374Z";
+export const fixturesUpdatedAt = "2026-12-25T12:16:23.306Z";
 
 // The live season, from HELPER!B1. Generated rather than hand-kept so the label
 // on the site follows the sheet through a rollover without a code change.
@@ -5416,6 +5416,57 @@ export const matches: Match[] = [
     "homeName": "SINGAPORE POLYTECHNIC",
     "awayName": "HYPERNOVAS",
     "homeGoals": 5,
+    "awayGoals": 0,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-12-24-1800-delta-lion-city-hockey-club-singapore-polytechnic",
+    "no": 140,
+    "divisionId": "women",
+    "date": "2026-12-24",
+    "time": "18:00",
+    "venue": "DELTA",
+    "homeId": "women--lion-city-hockey-club",
+    "awayId": "women--singapore-polytechnic",
+    "homeName": "LION CITY HOCKEY CLUB",
+    "awayName": "SINGAPORE POLYTECHNIC",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-12-24-1900-delta-team-h-i-crescent",
+    "no": 145,
+    "divisionId": "women",
+    "date": "2026-12-24",
+    "time": "19:00",
+    "venue": "DELTA",
+    "homeId": "women--team-h-i",
+    "awayId": "women--crescent",
+    "homeName": "TEAM H.I.",
+    "awayName": "CRESCENT",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-12-24-1930-delta-ora-crescent",
+    "no": 135,
+    "divisionId": "women",
+    "date": "2026-12-24",
+    "time": "19:30",
+    "venue": "DELTA",
+    "homeId": "women--ora",
+    "awayId": "women--crescent",
+    "homeName": "ORA",
+    "awayName": "CRESCENT",
+    "homeGoals": 0,
     "awayGoals": 0,
     "postponed": false,
     "note": null,
