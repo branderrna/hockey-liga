@@ -5,7 +5,7 @@ import type { Match } from "./types.ts";
 // When the fixtures below last CHANGED — not when the sheet was last checked.
 // See the stamp logic in scripts/refresh-fixtures.ts for why the distinction
 // matters.
-export const fixturesUpdatedAt = "2026-12-25T12:16:23.306Z";
+export const fixturesUpdatedAt = "2026-12-25T16:36:25.030Z";
 
 // The live season, from HELPER!B1. Generated rather than hand-kept so the label
 // on the site follows the sheet through a rollover without a code change.
@@ -4215,6 +4215,23 @@ export const matches: Match[] = [
     "round": "1"
   },
   {
+    "id": "m-2026-11-20-1800-delta-aha-dc-uwcsea-dover",
+    "no": 85,
+    "divisionId": "u21-girls",
+    "date": "2026-11-20",
+    "time": "18:00",
+    "venue": "DELTA",
+    "homeId": "u21-girls--aha-dc",
+    "awayId": "u21-girls--uwcsea-dover",
+    "homeName": "AHA DC",
+    "awayName": "UWCSEA DOVER",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
     "id": "m-2026-11-21-1500-ccab-oldham-lion-city-hockey-club",
     "no": 203,
     "divisionId": "women",
@@ -4414,6 +4431,23 @@ export const matches: Match[] = [
     "awayName": "SINGAPORE POLYTECHNIC",
     "homeGoals": 3,
     "awayGoals": 3,
+    "postponed": false,
+    "note": null,
+    "round": "1"
+  },
+  {
+    "id": "m-2026-11-22-1600-ccab-jansenites-ejc-tannibellies",
+    "no": 149,
+    "divisionId": "u21-girls",
+    "date": "2026-11-22",
+    "time": "16:00",
+    "venue": "CCAB",
+    "homeId": "u21-girls--jansenites",
+    "awayId": "u21-girls--ejc-tannibellies",
+    "homeName": "JANSENITES",
+    "awayName": "EJC TANNIBELLIES",
+    "homeGoals": 0,
+    "awayGoals": 0,
     "postponed": false,
     "note": null,
     "round": "1"
